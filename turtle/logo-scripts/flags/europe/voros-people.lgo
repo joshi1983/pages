@@ -1,0 +1,29 @@
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/V%C3%B5ros#/media/File:Flag_of_V%C3%B5ro.svg
+to vorosPeopleFlag :height
+	localmake "oldState turtleState
+	localmake "oldHeading heading
+	localmake "width :height * 11 / 7
+	stripes :width :height ["#134a05]
+	jumpForward :height / 2
+	localmake "center pos
+	setFillColor "white
+	setPenSize 0
+	repeat 4 [
+		localmake "heading1 :oldHeading + repcount * 360 / 4
+		setHeading :heading1
+		jumpForward :height * 0.145
+		localmake "center2 pos
+		repeat 2 [
+			localmake "sign sign repcount - 1.5
+			setHeading :heading1 + 90 * :sign
+			jumpForward :height * 0.0135
+			parallelogram :height * 0.225 :height * 0.16 -45 * :sign
+			jumpTo :center2
+		]
+		jumpTo :center
+	]
+	setTurtleState :oldState
+end
+
+vorosPeopleFlag 100

@@ -1,0 +1,25 @@
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/Cretan_State#/media/File:Flag_of_Cretan_State.svg
+to cretanStateFlag :height
+	localmake "oldState turtleState
+	localmake "width :height * 3 / 2
+	localmake "thickness :height * 0.18
+	localmake "starRadius :height * 0.13
+	stripes :width :height ["#0d5eaf]
+	jumpForward :height / 2
+	localmake "center pos
+	jumpLeft :width / 4
+	stripes :width / 2 :height / 2 ["#CB2027]
+	jumpForward (:height + :thickness) / 4 - :starRadius * (1 - cos 180 / 5) / 2
+	jumpLeft :thickness / 4
+	setPenSize 0
+	setFillColor "white
+	regularStar :starRadius 5
+	jumpTo :center
+	rect :width :thickness
+	rect :thickness :height
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+cretanStateFlag 100
