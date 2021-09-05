@@ -1,0 +1,22 @@
+; copied from: https://www.purebasic.com/documentation/reference/inlinedasm.html
+Procedure bswap(v.l)
+    Protected ret.l
+    CompilerIf #PB_Compiler_Backend = #PB_Backend_C
+      !asm (
+      !    "bswap %[v_ret]
+"
+      !    :[v_ret]"=r"(v_ret)
+      !    :"0"(v_v)
+      !);
+    CompilerElse
+      !mov eax, [p.v_v]
+      !bswap eax
+      !mov [p.v_ret],eax
+    CompilerEndIf
+    ProcedureReturn ret
+  EndProcedure
+
+  x.i = $FF000000
+  Debug RSet(Hex(x),8,"0")
+  x = bswap(x)
+  Debug RSet(Hex(x),8,"0")

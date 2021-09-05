@@ -1,0 +1,48 @@
+; Inspired by a drawing at:
+; https://ca.pinterest.com/pin/543246773780560218
+to triangleTattoo :height
+	localmake "oldState turtleState
+	localmake "width 2 * :height * tan 30
+	localmake "mediumTriangleWidth :height * 0.66
+	localmake "mediumTriangleThickness :height * 0.125
+	localmake "mediumTriangleHeight :mediumTriangleWidth / 2 / tan 30
+	localmake "mediumTriangleRadius :mediumTriangleWidth / 2 / cos 30
+	localmake "mediumTriangleRadius1 (:mediumTriangleWidth -
+		:mediumTriangleThickness / (tan 30)) / 2 / cos 30
+	localmake "mediumTriangleSize1 :mediumTriangleHeight - :mediumTriangleRadius
+	localmake "smallTriangleWidth :width / 5
+	localmake "stripeThickness (:width - :mediumTriangleWidth - :smallTriangleWidth) *
+		(cos 30) / 6
+	localmake "smallTriangleRadius :smallTriangleWidth / 2 / cos 30
+	localmake "width2 :width - :smallTriangleWidth
+	setFillColor transparent
+	setLineJoinStyle "miter
+	setPenColor "black
+	jumpRight (:width - :mediumTriangleWidth) / 2
+	jumpForward :mediumTriangleSize1
+	setPenSize :mediumTriangleThickness
+	regularPolygon :mediumTriangleRadius1 3
+	left 60
+	jumpForward :mediumTriangleSize1
+	setFillColor penColor
+	setPenSize 0
+	repeat 3 [
+		localmake "ratio1 repcount / 3
+		localmake "ratio2 (repcount - 0.5) / 3
+		localmake "w1 mix :width2 :mediumTriangleWidth :ratio1
+		localmake "w2 mix :width2 :mediumTriangleWidth :ratio2
+		jumpForward :stripeThickness
+		isoTrapezoid :w2 :w1 :stripeThickness
+		jumpForward :stripeThickness
+	]
+	jumpForward :smallTriangleWidth / 2 / (tan 30) - :smallTriangleRadius * sin 30
+	jumpLeft :smallTriangleWidth * 2
+	right 180
+	repeat 5 [
+		regularPolygon :smallTriangleRadius 3
+		jumpLeft :smallTriangleWidth
+	]
+	setTurtleState :oldState
+end
+
+triangleTattoo 100

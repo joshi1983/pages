@@ -1,0 +1,326 @@
+to drawSky :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "colorStops createPList2 [
+		[0 "white] [0.6 "#f8f8f8] [0.65 "#e8e8e8] [0.67 "#ededed] [1 "#ededf5]
+	]
+	jumpForward :height
+	setFillGradient createLinearGradient :oldPos pos :colorStops "pad
+	jumpBackward :height / 2
+	setPenSize 0
+	circle :height / 2
+	setTurtleState :oldState
+end
+
+to drawTree :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "width :height * 0.3
+	localmake "minAngle 82
+	localmake "maxAngle 50
+	localmake "angle1 :minAngle
+	jumpForward :height
+	localmake "top pos
+	jumpTo :oldPos
+	jumpLeft :width / 2
+	localmake "leftPos pos
+	jumpRight :width
+	localmake "rightPos pos
+	setPenSize :height * 0.02
+	jumpTo :oldPos
+	jumpForward penSize / 2
+	left :angle1
+	setLineJoinStyle "round
+	setLineCap "round
+	while (distance :top) > :height * 0.03 [
+		localmake "d distanceToLine :leftPos :top
+		if :d < 0 [
+			break
+		]
+		forward :d
+		right 2 * :angle1
+		localmake "d distanceToLine :rightPos :top
+		if :d < 0 [
+			break
+		]
+		forward :d
+		localmake "ratio (distance :top) / :height
+		localmake "newAngle mix :minAngle :maxAngle interpolateRatio easeOutCubic clamp :ratio 0 1
+		left :newAngle + :angle1
+		localmake "angle1 :newAngle
+	]
+
+	setTurtleState :oldState
+end
+
+to drawLeaflessTrees :height
+	localmake "oldState turtleState
+	localmake "numLines 45
+	localmake "separation :height * 0.59 / :numLines
+	jumpForward :height * 0.65
+	jumpLeft :height * 0.46
+	setPenSize 0
+	setFillColor "gray
+	repeat :numLines [
+		localmake "h :height * mixItems2 [0.05 0.12 0.1 0.15 0.2 0.05 
+			0.1 0.05 0.1 0.05 0.1 0.2 0.05 0.03 0.1] repRatio
+		localmake "pos1 pos
+		localmake "width1 clamp :h * 0.03 :height * 0.003 :height * 0.02
+		circlePair :width1  0 :h
+		jumpTo :pos1
+		jumpRight :separation
+	]
+	setTurtleState :oldState
+end
+
+to drawTrees :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "trees [
+		[-0.11 0.67 0.19 "#688]
+		[-0.153 0.65 0.2]
+		[-0.06 0.7 0.16]
+		[-0.01 0.68 0.24]
+		[0.11 0.7 0.14 "#466]
+		[0.15 0.7 0.19 "#466]
+		[0.195 0.7 0.17]
+		[0.31 0.7 0.16]
+	]
+	drawLeaflessTrees :height
+
+	repeat count :trees [
+		localmake "treeInfo item repcount :trees
+		jumpRight :height * first :treeInfo
+		jumpForward :height * item 2 :treeInfo
+		setPenColor ifelse ((count :treeInfo) > 3) item 4 :treeInfo "#021
+		drawTree :height * item 3 :treeInfo
+		jumpTo :oldPos
+	]
+	setTurtleState :oldState
+end
+
+to drawBuildingWhiteShape :baseHeight :totalHeight :width :roofAngle :thickness :windowSize
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "oldHeading heading
+	localmake "roofHeight :totalHeight - :baseHeight	
+	localmake "roofLen (hypot [:roofHeight :width / 2])
+	setPenSize 0
+	setFillColor "white
+	drawArcLineShape [0 0
+		pathMirror [[90 0] [:width / :totalHeight / 2] [-90 0] [:baseHeight / :totalHeight]
+		[-:roofAngle 0] [:roofLen  / :totalHeight]]
+	] :totalHeight
+
+	setPenSize :thickness
+	setPenColor "black
+	setLineCap "butt
+	setLineJoinStyle "round
+	jumpRight :width / 2
+	forward :baseHeight
+	left :roofAngle
+	forward :roofLen
+	left 180 - :roofAngle * 2
+	forward :roofLen
+	left :roofAngle
+	forward :baseHeight
+
+	jumpTo :oldPos
+	setHeading :oldHeading
+	jumpForward :baseHeight
+	setPenSize 0
+	setFillColor "black
+	square :windowSize
+
+	setTurtleState :oldState
+end
+
+to drawBuilding :baseHeight :totalHeight :rightWidth :leftWidth :windowSize
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "thickness :totalHeight * 0.02
+	localmake "roofHeight :totalHeight - :baseHeight
+	localmake "roofAngle arcTan :leftWidth / 2 / :roofHeight
+	localmake "roofLen (hypot [:roofHeight :leftWidth / 2])
+	jumpRight :rightWidth / 2
+	stripes :rightWidth :baseHeight ["gray]
+	jumpLeft (:rightWidth + :leftWidth) / 2
+	stripes :leftWidth :baseHeight ["white]
+
+	drawBuildingWhiteShape :baseHeight :totalHeight :leftWidth :roofAngle :thickness :windowSize
+
+	jumpTo :oldPos
+	setPenSize :thickness
+	setPenColor "black
+	setLineCap "butt
+	setLineJoinStyle "round
+	jumpRight :rightWidth
+	forward :baseHeight
+	jumpLeft :rightWidth / 2
+	setFillColor "black
+	parallelogram :rightWidth :roofLen -:roofAngle	
+	
+	setTurtleState :oldState
+end
+
+to drawBuilding2 :baseHeight :totalHeight :rightWidth :leftWidth :windowSize
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "roofHeight :totalHeight - :baseHeight
+	localmake "roofAngle arcTan :rightWidth / 2 / :roofHeight
+	localmake "roofLen (hypot [:roofHeight :rightWidth / 2])
+	localmake "thickness :totalHeight * 0.02
+
+	jumpLeft :leftWidth / 2
+	stripes :leftWidth :baseHeight ["white]
+	jumpForward :baseHeight * 0.6
+	stripes :leftWidth * 0.3 :baseHeight * 0.2 ["black]	
+
+	jumpTo :oldPos
+	jumpRight :rightWidth / 2
+	drawBuildingWhiteShape :baseHeight :totalHeight :rightWidth :roofAngle :thickness :windowSize
+
+	jumpLeft :leftWidth + :rightWidth / 2
+	setPenSize :thickness
+	setLineCap "butt
+	forward :baseHeight
+	jumpRight :leftWidth / 2
+	setFillColor "black
+	setLineJoinStyle "round
+	parallelogram :leftWidth :roofLen :roofAngle
+	setTurtleState :oldState
+end
+
+to drawBuildings :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "buildings [
+		[0.155 0.66 0.07 0.11 0.07 0.04 0.016 "drawBuilding]
+		[0.235 0.66 0.07 0.13 0.075 0.04 0.016 "drawBuilding]
+		[0.055 0.645 0.05 0.1 0.07 0.06 0.016 "drawBuilding]
+		[-0.07 0.64 0.044 0.08 0.07 0.06 0.016 "drawBuilding]
+		[0.381 0.66 0.05 0.089 0.045 0.087 0.01 "drawBuilding2]
+	]
+	repeat count :buildings [
+		localmake "buildingInfo item repcount :buildings
+		localmake "baseHeight :height * item 3 :buildingInfo
+		localmake "totalHeight :height * item 4 :buildingInfo
+		localmake "rightWidth :height * item 5 :buildingInfo
+		localmake "leftWidth :height * item 6 :buildingInfo
+		localmake "windowSize :height * item 7 :buildingInfo
+		localmake "drawProc item 8 :buildingInfo
+		jumpRight :height * first :buildingInfo
+		jumpForward :height * item 2 :buildingInfo
+		
+		(invoke :drawProc :baseHeight :totalHeight :rightWidth :leftWidth :windowSize)
+		jumpTo :oldPos
+	]
+	setTurtleState :oldState
+end
+
+to drawWater :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "path [
+		[0.1] [-34 0.1] [180 0.023] [-150 0] [0.05] [40 0.06] [-30 0.04] [0.1]
+		[-23 0.3] [180 0] [-30 0.1] [-137 0.01] [-20 0.5] [20 0.3] [160 0] [0.2]
+		[-30 0.2] [-130 0.045] [0.1] [180 0] [-20 0.2] [-140 0.05] [-20 0.3] [0.15]
+	]
+	localmake "pathInfo arcLinesInfo :path
+	localmake "waterColorStops createPList2 [
+		[0 "#ccf] [0.65 "#eef]
+	]
+	localmake "thickness :height * 0.012
+	jumpForward :height
+	localmake "top pos
+	jumpTo :oldPos
+	localmake "waterGradient createLinearGradient :oldPos :top :waterColorStops "pad
+	jumpForward :height / 2
+	left 160
+	jumpForward :height / 2
+	localmake "startPos pos
+	left 90
+	setFillGradient :waterGradient
+	setPenSize 0
+	polyStart
+	arcLeft 124 :height / 2
+	localmake "endPos pos
+	setHeading (towards :startPos) - item 3 :pathInfo
+	localmake "scale (distance :startPos) / item 2 :pathInfo
+	arcLines :path :scale
+	polyEnd
+	setHeading (towards :endPos) + item 3 arcLinesInfo reverse :path
+	localmake "startHeading heading
+	setPenSize :thickness
+	setLineCap "butt
+	localmake "path reverse flipAngles :path
+	setLineJoinStyle "round
+
+	repeat 15 [
+		localmake "ratio repRatio
+		arcLines pathCutFromStart :path :ratio   :scale
+ 
+		jumpTo :startPos
+		setHeading :startHeading
+		setPenSize :thickness * mix 0.15 1 repRatio
+	]
+
+	setTurtleState :oldState
+end
+
+to drawGrass :height
+	localmake "oldState turtleState
+	localmake "oldHeading heading
+	localmake "radius1 :height * 0.495
+	localmake "numArcs 20
+	jumpForward :height / 2
+	localmake "center pos
+	setPenSize 0
+	setFillColor "black
+	repeat :numArcs [
+		setHeading :oldHeading - mix 145 165 repRatio
+		jumpForward :radius1
+		setHeading :oldHeading + mix -40 70 repRatio
+		localmake "len :height * mixItems2 [0.15 0.33 0.6 0.25 0.12] repRatio
+		localmake "arcAngle mix 30 -50 repRatio
+		ifelse (abs :arcAngle) < 1 [
+			isoTriangle :height * 0.01 :len
+		] [
+			localmake "arcRadius abs :len / 2 / sin :arcAngle / 2
+			polyStart
+			arcLeft :arcAngle :arcRadius
+			left 179
+			ifelse :arcAngle < 0 [
+				localmake "arcAngle getArcLeftAngleToCircle :arcRadius :center :radius1
+			] [
+				localmake "arcAngle -getArcRightAngleToCircle :arcRadius :center :radius1
+			]
+			arcLeft :arcAngle :arcRadius
+			polyEnd
+		]
+		jumpTo :center
+
+	]
+
+	setTurtleState :oldState
+end
+
+; Inspired by drawing at the end of a video at:
+; https://ca.pinterest.com/pin/967359194931895927/
+to artisticLandscape :height
+	localmake "oldState turtleState
+	drawSky :height
+	drawTrees :height
+	drawBuildings :height
+	drawWater :height
+	drawGrass :height
+
+	setFillColor transparent
+	setPenColor "black
+	setPenSize :height * 0.01
+	jumpForward :height / 2
+	circle (:height - penSize) / 2
+	setTurtleState :oldState
+end
+
+artisticLandscape 100

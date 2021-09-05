@@ -1,0 +1,64 @@
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/Thomas_O._Paine#/media/File:Flag_of_Mars_(Thomas_O_Paine_1984).svg
+to thomasOPaineMarsFlag :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "oldHeading heading
+	localmake "width :height * 3 / 2
+	localmake "earthBlue "#002b7f
+	localmake "earthRadius :height * 0.317
+	localmake "thickness :height * 0.033
+	localmake "marsRadius :height * 0.3
+	localmake "poleArcAngle 67
+	localmake "starRadius :height * 0.083
+	stripes :width :height ["#fc0]
+	jumpForward :height
+	jumpLeft :width / 2
+	localmake "topLeft pos
+
+	jumpTo :oldPos
+	jumpRight :width / 2
+	setFillColor :earthBlue
+	setPenSize 0
+	polyStart
+	jumpForward :earthRadius
+	left 90
+	arcLeft 90 :earthRadius
+	polyEnd
+	setPenSize :thickness
+	setPenColor "white
+	setLineCap "butt
+	right 180
+	arcRight 90 :earthRadius
+
+	jumpTo :oldPos
+	setHeading :oldHeading
+	jumpForward :height / 2
+	localmake "center pos
+	setHeading towards :topLeft
+	setPenColor "#002b7f
+	setPenSize :height * 0.05
+	arrow :height * 0.425 45 :height * 0.035
+
+	setFillColor "#a70000
+	setPenSize 0
+	jumpTo :center
+	circle :marsRadius
+	setFillColor "white
+	repeat 2 [
+		setHeading :oldHeading + :poleArcAngle / 2 + repcount * 180
+		jumpForward :marsRadius
+		left 90
+		polyStart
+		arcLeft :poleArcAngle :marsRadius
+		polyEnd
+		jumpTo :center
+	]
+	jumpTo mix :topLeft :center 2 / 3
+	setHeading :oldHeading
+	regularStar :starRadius 5
+	setTurtleState :oldState
+end
+
+setScreenColor "black
+thomasOPaineMarsFlag 100

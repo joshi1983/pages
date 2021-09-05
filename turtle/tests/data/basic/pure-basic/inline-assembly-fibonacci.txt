@@ -1,0 +1,38 @@
+; copied from: https://www.purebasic.com/documentation/reference/inlinedasm.html 
+Procedure.q fib(ub.l, *f)
+    If (ub<3)
+      ProcedureReturn 1
+    EndIf
+    !asm (
+    !    "mov %[p_f], %%rax;"
+    !    "fldz;"
+    !    "fistl (%%rax);"
+    !    "add $8, %%rax;"
+    !    "fld1;"
+    !    "fistl (%%rax);"
+    !    "add $8, %%rax;"
+    !    "mov %[v_ub], %%ecx;"
+    !    "sub $2, %%ecx;"
+    !    "fib2:"
+    !    "fxch %%st(1);"
+    !    "fadd %%st(1),%%st(0);"
+    !    "fld %%st(0);"
+    !    "fistpq (%%rax);"
+    !    "add $8, %%rax;"
+    !    "dec %%ecx;"
+    !    "jg fib2;"
+    !    "fstp %%st(0);"
+    !    "fstp %%st(0);"
+    !     :
+    !     :[p_f]"m"(p_f),[v_ub]"m"(v_ub)
+    !     :"rax","ecx","memory"
+    !);
+    ProcedureReturn
+  EndProcedure
+
+  Dim fibonacci.q(20)
+  n=20
+  fib(n+1, @fibonacci(0))
+  For i.l=0 To n
+    Debug fibonacci(i)
+  Next

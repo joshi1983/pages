@@ -1,0 +1,50 @@
+to dodgeCityFlagSpecifiedColor :height :color
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "width :height * 5 / 3
+	localmake "starRadius :height * 0.313
+	stripes :width :height [:color]
+	jumpForward :height * 0.355
+	setPenSize 0
+	stripes :width :height * 0.052 ["black]
+	jumpForward :height * 0.08
+	stripes :width :height * 0.15 ["white]
+
+	jumpTo :oldPos
+	jumpForward :height / 2
+	jumpLeft :height * 0.27
+	setFillColor :color
+	setPenSize 0
+	circle :height * 0.36
+	setFillColor transparent
+	setPenColor "black
+	setPenSize :height * 0.05
+	circle :starRadius
+	setFillColor penColor
+	setPenSize 0
+	regularStar :starRadius 5
+
+	setTurtleState :oldState
+end
+
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/Dodge_City,_Kansas#/media/File:Flag_of_Dodge_City,_Kansas.svg
+to dodgeCityFlag :height
+	dodgeCityFlagSpecifiedColor :height "#fc0
+end
+
+; Inspired by flag at:
+; https://i.pinimg.com/1200x/92/10/b6/9210b6eaeeea2459c5e0afd7cd1de3b2.jpg
+; The pin's description from user Travisself claims
+; this more brown color is the official color for the flag.
+to dodgeCityFlag2 :height
+	dodgeCityFlagSpecifiedColor :height "#bb9763
+end
+
+setScreenColor "black
+make "height 100
+make "separation :height * 5
+jumpLeft :separation / 2
+dodgeCityFlag :height
+jumpRight :separation
+dodgeCityFlag2 :height

@@ -1,0 +1,26 @@
+; Inspired by flag at:
+; https://micronations.wiki/wiki/Democratic_Republic_of_Espea#/media/File:People's_Republic_Of_Espea_Flag.jpg
+to espeaFlag :height
+	localmake "oldState turtleState
+	localmake "espeaRed "#9a0201
+	localmake "width :height * 1.704
+	localmake "starRadius :height * 0.145
+	stripes :width :height [:espeaRed "#0134ce :espeaRed]
+	jumpForward :height / 2
+	localmake "center pos
+	jumpBackward :starRadius * (1 - cos 180 / 5) / 2
+	setPenSize 0
+	setFillColor "yellow
+	regularStar :starRadius 5
+	setFillColor "white
+	repeat 2 [
+		jumpTo :center
+		jumpForward :height * 0.18
+		rect :width :height * 0.05
+		right 180
+	]
+	setTurtleState :oldState
+end
+
+setScreenColor "#888
+espeaFlag 100

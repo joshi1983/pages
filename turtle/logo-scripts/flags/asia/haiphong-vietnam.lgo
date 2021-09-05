@@ -1,0 +1,49 @@
+; Inspired by flag at:
+; https://commons.wikimedia.org/wiki/File:Flag_of_H%E1%BA%A3i_Ph%C3%B2ng,_Vietnam.jpg
+to haiphongFlag :height
+	localmake "oldState turtleState
+	localmake "width :height * 1.52
+	localmake "hpRed "#e00
+	localmake "yellowLen :height * 0.17
+	localmake "redLen :height * 0.1
+	localmake "redShapeHeight :height * 0.284
+	localmake "redShapePath [[-90 0] [0.04] [90 0] [0.48] [-40 0.07] [-27 0.25] [-11 0.9]
+		[70 0] [40 0.27] [32 0.34] [12.6609 0.66]]
+	jumpForward :height / 2
+	setPenSize 0
+	setFillColor "white
+	rect :width :height * 0.95
+	localmake "center pos
+	setFillColor :hpRed
+	repeat 2 [
+		jumpForward :height * 0.4
+		rect :width :height / 5
+		jumpTo :center
+		right 180
+	]
+	right 180
+	setFillColor "#feca06
+	jumpForward :height * 0.02
+	localmake "center pos
+	repeat 5 [
+		arcPair :yellowLen 60
+		right 360 / 5
+	]
+	setFillColor :hpRed
+	repeat 5 [
+		jumpForward (:yellowLen - :redLen) / 2
+		arcPair :redLen 40
+		jumpTo :center
+		right 180 / 5
+		drawArcLineShape [0 0
+			pathMirror :redShapePath
+		] :redShapeHeight
+		jumpTo :center
+		right 180 / 5
+	]
+
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+haiphongFlag 100

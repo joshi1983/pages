@@ -1,0 +1,12 @@
+REM copied from: https://www.bbcbasic.net/wiki/doku.php?id=calling_20basic_20from_20assembler_20code 
+DIM mystack% 255, myesp% 3, gap% 2047, mycode% 1000, L% -1
+        FOR pass% = 8 TO 10 STEP 2
+          P% = myesp%
+          [OPT pass%
+          .saved_esp dd mystack%+256
+          ]
+          P% = mycode%
+          [OPT pass%
+          .code_start
+          xchg esp,[saved_esp]
+          ; rest of assembler code continues here

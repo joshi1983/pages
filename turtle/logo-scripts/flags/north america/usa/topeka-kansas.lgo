@@ -1,0 +1,38 @@
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/File:Flag_of_Topeka,_Kansas.svg
+to topekaCityFlag :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "width :height * 5 / 3
+	localmake "whiteWidth :height * 0.514
+	localmake "topekaBlue "#123985
+	localmake "radius1 :height * 0.25
+	localmake "outerRadius :height * 0.41
+	stripes :width :height [:topekaBlue]
+	jumpLeft (:width - :whiteWidth) / 2
+	stripes :whiteWidth :height ["white]
+
+	jumpTo :oldPos
+	setPenSize 0
+	setFillColor "white
+	jumpForward :height * 0.727
+	jumpRight :height * 0.547
+	regularStar :height * 0.1 5
+
+	jumpTo :oldPos
+	jumpForward :height / 2
+	jumpLeft :height * 0.27
+	right 70
+	setFillColor "#009f4d
+	isoTriangle :height * 0.33 :outerRadius
+
+	setFillColor "#efc111
+	isotoxalStar :radius1 :outerRadius 9
+	setFillColor :topekaBlue
+	isotoxalStar :radius1 :height * 0.17 9
+	
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+topekaCityFlag 100

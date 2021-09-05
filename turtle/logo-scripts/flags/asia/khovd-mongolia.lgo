@@ -1,0 +1,36 @@
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/File:Flag_of_Khovd_Aimag_(since_2014).svg
+to khovdMongoliaFlag :height
+	localmake "oldState turtleState
+	localmake "oldHeading heading
+	localmake "width :height * 2
+	localmake "darkBlueHeight :height * 0.276
+	localmake "lightBlueHeight :height - :darkBlueHeight
+	localmake "whiteThickness :height * 0.048
+	localmake "numStars 10
+	localmake "angleSpread 72.8
+	setPenSize :width
+	setLineCap "butt
+	setPenColor "#003399
+	forward :darkBlueHeight
+	setPenColor "#0099ff
+	forward :lightBlueHeight
+	jumpBackward :lightBlueHeight - :whiteThickness / 2
+	setPenColor "white
+	backward :whiteThickness
+	jumpForward :height * 0.051
+	localmake "center pos
+	setPenSize 0
+	setFillColor "white
+	repeat :numStars [
+		setHeading :oldHeading + :angleSpread * mix -1 1 repRatio
+		jumpForward :height * 0.55
+		setHeading :oldHeading
+		isotoxalStar :height * 0.055 :height * 0.017 4
+		jumpTo :center
+	]
+	setTurtleState :oldState
+end
+
+setScreenColor "black
+khovdMongoliaFlag 100

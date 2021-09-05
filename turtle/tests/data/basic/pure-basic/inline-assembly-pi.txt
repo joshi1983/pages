@@ -1,0 +1,17 @@
+; copied from: https://www.purebasic.com/documentation/reference/inlinedasm.html
+Procedure.d get_pi()
+    
+    Define.d pi
+    
+    !asm (
+    !    "fldpi\n"
+    !    "fstpl   %[v_pi]\n"
+    !    :[v_pi]"=m"(v_pi)::
+    !);
+  
+    ProcedureReturn pi
+  EndProcedure
+
+  Define.d n
+  n=get_pi()
+  Debug n
