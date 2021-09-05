@@ -1,0 +1,40 @@
+; Inspired by image at:
+; https://ca.pinterest.com/pin/322148179614443750
+; also at:
+; https://ca.pinterest.com/pin/428404983313536596/
+to hands :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "oldHeading heading
+	localmake "straightHeight :height * 0.5
+	localmake "fingerThickness :height * 0.03
+	localmake "maxRadius :height * 0.24
+	localmake "minRadius :height * 0.126
+	jumpForward :height - :maxRadius - :fingerThickness / 2
+	setPenSize 0
+	setFillColor "black
+	circle :height * 0.079
+	jumpBackward :straightHeight
+	localmake "basePos pos
+	setPenSize :fingerThickness
+	repeat 4 [
+		localmake "radius mix :maxRadius :minRadius repRatio
+		jumpTo :basePos
+		jumpLeft :radius
+		localmake "len :straightHeight / :radius
+		arcLines [[:len] [-180 1] [:len]] :radius
+		setHeading :oldHeading
+	]
+	jumpTo :oldPos
+	setPenSize 0
+	repeat 2 [
+		drawArcLineShape [0.125 0
+			[[-90 0] [0.115] [100 0] [0.06] [-25 0.05] [7 0.2] [0.14]
+			[95 0] [0.144] [90 0] [-6 0.5] [-155 0.002] [0.07] [35 0.06]
+			[90 0.005] [40 0.03] [8 0.1] [0.125] [38 0.1] [-40 0.05]]
+		] :height * sign repcount - 1.5
+	]
+	setTurtleState :oldState
+end
+
+hands 100
