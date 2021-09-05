@@ -1,0 +1,60 @@
+to getPosition
+	output [-6.2517 72.6868]
+end
+
+; Inspired by image at:
+; https://www.facebook.com/photo?fbid=122119123293543827
+to getZoomBase
+	output 20
+end
+
+to moveTo :scale
+	jumpTo getPosition
+	jumpBackward :scale * 0.675
+	jumpRight :scale * 0.05
+end
+
+setScreenColor "black
+make "height 100
+image :height * 526 / 1169 :height 'weblogo://logo-scripts/images/nose-zoom/nose-start-image.jpg'
+make "base getZoomBase
+make "prevHeight :height * 2334 / 2134
+make "height :prevHeight / :base
+make "position getPosition
+
+repeat 10 [
+	make "prevPos pos
+	moveTo :height
+	image :height * 1960 / 2334 :height 'weblogo://logo-scripts/images/nose-zoom/nose-transparent.png'
+
+	moveTo :prevHeight
+	image :prevHeight * 1960 / 2334 :prevHeight 'weblogo://logo-scripts/images/nose-zoom/nose-transparent-foreground.png'
+
+	make "prevHeight :height
+	make "height :height / :base
+]
+
+to animation.snapshotstyle
+	localmake "zoomPower 10 * interpolateRatio easeInOut animation.clampedTimeRatio
+	localmake "base getZoomBase
+	localmake "position getPosition
+	localmake "powerLimit 2
+	if :zoomPower > :powerLimit [
+		localmake "zoomPower :zoomPower + :powerLimit - floor :zoomPower
+	]
+	localmake "scale 7 + power :base :zoomPower
+	output createPList2 [
+		["position.x first :position]
+		["position.y last :position]
+		["zoom.scale :scale]
+	]
+end
+
+to animation.setup
+	localmake "minutes 0
+	localmake "seconds 10
+	; Edit this if you want to change the length of your animation.
+	output createPList2 [
+		["duration :minutes * 60 + :seconds]
+	]
+end

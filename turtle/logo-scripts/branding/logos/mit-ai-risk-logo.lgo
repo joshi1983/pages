@@ -1,0 +1,43 @@
+; Inspired by logo at:
+; https://airisk.mit.edu
+to mitAIRiskLogo :height
+	localmake "oldState turtleState
+	localmake "maxSquareSize :height * 0.171
+	localmake "minSquareSize :height * 0.053
+	localmake "maxOffset (:height - :minSquareSize) / 2
+	localmake "offsets [:maxSquareSize :maxSquareSize :height * 0.13]
+	jumpForward :height / 2
+	jumpRight :maxSquareSize * 2.5
+	setPenSize 0
+	setFillColor "#a32035
+	square :maxSquareSize
+	repeat 3 [
+		localmake "size mix :minSquareSize :maxSquareSize repRatio
+		localmake "offsetSize item repcount [:maxSquareSize :height * 0.34 :maxOffset]
+		localmake "numSquares min 3 repcount + 1
+		localmake "separation :offsetSize / (:numSquares - 1)
+		if repcount = 3 [
+			localmake "separation :height * 0.17
+		]
+		jumpLeft item repcount :offsets
+		localmake "startPos2 pos
+		jumpForward :offsetSize
+		repeat :numSquares [
+			square :size
+			jumpBackward :separation
+			jumpLeft :separation
+		]
+		jumpTo :startPos2
+		jumpBackward :offsetSize
+		repeat :numSquares [
+			square :size
+			jumpForward :separation
+			jumpLeft :separation
+		]
+		jumpTo :startPos2
+	]
+
+	setTurtleState :oldState
+end
+
+mitAIRiskLogo 100

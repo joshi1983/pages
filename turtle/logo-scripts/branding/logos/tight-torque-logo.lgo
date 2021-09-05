@@ -1,0 +1,99 @@
+; Inspired by favicon(browser tab icon) at:
+; https://tighttorque.com
+to tightTorqueVanFavicon :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "oldHeading heading
+	localmake "radius :height * 0.14
+	localmake "wheelThickness :height * 0.05
+	localmake "wheelArchRadius :height * 0.2
+	setPenSize :height * 0.1
+	setPenColor "black
+	jumpForward :height - penSize / 2
+	jumpLeft :height * 0.1
+	arcLines [[-90 0] [0.34] [-60 0.15] [0.4]] :height
+
+	jumpTo :oldPos
+	setHeading :oldHeading
+	setPenSize 0
+	setFillColor penColor
+	drawArcLineShape [0 1
+		[[90 0] [0.78] [90 0.07] [0.68] [90 0.07] [1.55] [90 0.07]
+		[0.26] [70 0.07] [0.3] [90 0] [0.03] [-70 0] [0.5]]
+	] :height
+
+	jumpLeft :height * 0.53
+	jumpForward :radius + :wheelThickness / 2
+	setFillColor "white
+	repeat 2 [
+		setPenSize 0
+		drawArcLineShape [1 0
+			[[180 1]]
+		] :wheelArchRadius
+		setPenSize :wheelThickness
+		circle :radius
+		jumpRight :height * 1.03
+	]
+
+	jumpTo :oldPos
+	setHeading :oldHeading
+	jumpForward :height * 0.41
+	jumpRight :height * 0.75
+	setPenSize 0
+	roundRect :height * 0.15 :height * 0.12 :height * 0.03
+	setTurtleState :oldState
+end
+
+; Inspired by logo at:
+; https://tighttorque.com
+to tightTorqueWrenchLogo :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "radius1 :height * 0.255
+	localmake "angle1 144
+	localmake "path1 [
+		[90 0] [-:angle1 1] [:angle1 - 270 0.17]
+		[0.5] [60 0.2] [0.136095] [30 0.2]
+	]
+	localmake "wrenchAngle 45
+	localmake "handleCircleRadiusFactor 0.2966
+	localmake "handleAngle1 15
+	localmake "handleAngle2 136
+	localmake "handleLen1 0.3587823
+	localmake "handlePath1 [
+		[-90 0] [-:handleAngle1 0.4] [90 + :handleAngle1 0.047] [:handleLen1]
+		[90 - :handleAngle2 0.14] [:handleAngle2 :handleCircleRadiusFactor]
+	]
+	jumpLeft :height
+	localmake "leftPos pos
+
+	jumpTo :oldPos
+	jumpForward :height - :radius1 * (1 + sin :wrenchAngle)
+	jumpRight :height * 0.055
+	right :wrenchAngle
+	setPenSize 0
+	setFillColor "#f2640c
+	drawArcLineShape [0 0
+		pathMirror :path1
+	] :radius1
+	jumpBackward :height * 0.06
+	right 180
+	localmake "distance1 linePointDistance :oldPos :leftPos pos
+	localmake "handleLength :distance1 / (cos :wrenchAngle)
+		 / (1 - :handleCircleRadiusFactor * (1 - 1 / cos :wrenchAngle))
+	drawArcLineShape [0 0
+		combine :handlePath1 reverse :handlePath1
+	] :handleLength
+	jumpForward :handleLength * (1 - :handleCircleRadiusFactor)
+	setFillColor "white
+	circle :handleLength * 0.09
+
+	setTurtleState :oldState
+end
+
+make "height 100
+make "separation :height * 5
+jumpLeft :separation / 2
+tightTorqueVanFavicon :height
+jumpRight :separation
+tightTorqueWrenchLogo :height
