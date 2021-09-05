@@ -1,0 +1,32 @@
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/Flag_of_the_Gambier_Islands#/media/File:Flag_of_the_Gambier_Islands.svg
+to gambierIslandFlag :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "width :height * 3 / 2
+	localmake "gambierBlue "#233e8c
+	localmake "starRadius :height * 0.15
+	localmake "offset :starRadius * (1 - cos 180 / 5) / 2
+	localmake "separation :height * 1.15
+	stripes :width :height ["white :gambierBlue "white]
+	jumpForward :height / 2 - :offset
+	setPenSize 0
+	setFillColor "white
+	regularStar :starRadius 5
+	jumpTo :oldPos
+	setFillColor :gambierBlue
+	jumpForward :height / 6 - :offset
+	jumpLeft :separation / 2
+	repeat 2 [
+		repeat 2 [
+			regularStar :starRadius 5
+			jumpRight :separation
+		]
+		jumpLeft :separation * 2
+		jumpForward :height * 2 / 3
+	]
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+gambierIslandFlag 100

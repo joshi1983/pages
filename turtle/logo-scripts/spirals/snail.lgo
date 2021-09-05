@@ -1,0 +1,48 @@
+; Inspired by figure at:
+; https://archive.org/details/LogoInstructionManual/page/n293/mode/2up
+to snail :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "oldHeading heading
+	localmake "arcAngle 30
+	localmake "arcRadius :height * 0.5
+	setPenSize :height * 0.05
+	setLineCap "round
+	setLineJoinStyle "round
+	setPenColor "black
+	setFillColor "white
+	jumpLeft :height * 0.721
+	jumpForward :height * 0.37
+	polyStart
+	arcLines [[150 0] [0.25] [115 0.05] [20 0.7] [-45 0.3]
+		[90 0.4] [60 0] [-30 0.5]] :height
+	repeat 7 [
+		arcLeft :arcAngle :arcRadius
+		localmake "arcRadius :arcRadius * 0.96
+	]
+	polyEnd
+	repeat 20 [
+		arcLeft :arcAngle :arcRadius
+		localmake "arcRadius :arcRadius * 0.94
+	]
+
+	jumpTo :oldPos
+	setHeading :oldHeading
+	jumpRight :height * 0.38
+	jumpForward :height * 0.36
+	right 50
+	ellipse :height * 0.14 :height * 0.2
+	right 20
+	jumpForward :height * 0.2
+	localmake "antennaStartPos pos
+	repeat 2 [
+		jumpTo :antennaStartPos
+		setHeading :oldHeading + 50 - repcount * 35
+		arcRight 50 :height * 0.45
+		circleRight :height * 0.03
+	]
+	setTurtleState :oldState
+end
+
+setScreenColor "gray
+snail 100

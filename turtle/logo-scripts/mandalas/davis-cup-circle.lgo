@@ -1,0 +1,257 @@
+make "lightColor "white
+make "darkColor "black
+
+to drawInnerArcs :radius
+	localmake "oldState turtleState
+	localmake "center pos
+	localmake "oldHeading heading
+	localmake "numArcs 40
+	localmake "arcRadius :radius * 0.74
+	localmake "innerRadius :radius * 0.045
+	setPenSize 0
+	setFillColor :lightColor
+	repeat :numArcs [
+		setHeading :oldHeading + repcount * 360 / :numArcs
+		jumpForward :innerRadius
+		left 6
+		localmake "angle getArcLeftAngleToCircle :arcRadius :center :radius 
+		localmake "startPos pos
+		polyStart
+		arcLeft :angle :arcRadius
+		setHeading (towards :center) + 90
+		arcLeft 1 :radius
+		setHeading (towards :startPos) - :angle / 2
+		arcRight :angle :arcRadius
+		polyEnd
+		jumpTo :center
+	]
+	repeat :numArcs [
+		setHeading :oldHeading + repcount * 360 / :numArcs
+		jumpForward :innerRadius
+		right 6
+		localmake "angle getArcRightAngleToCircle :arcRadius :center :radius 
+		localmake "startPos pos
+		polyStart
+		arcRight :angle :arcRadius
+		setHeading (towards :center) - 90
+		arcRight 1 :radius
+		setHeading (towards :startPos) + :angle / 2
+		arcLeft :angle :arcRadius
+		polyEnd
+		jumpTo :center
+	]
+	setPenColor fillColor
+	setFillColor transparent
+	setPenSize :radius * 0.01
+	circle :innerRadius
+	setTurtleState :oldState
+end
+
+to drawDottedCircle :radius
+	localmake "oldState turtleState
+	localmake "center pos
+	localmake "dotRadius :radius * 0.015
+	localmake "numDots 139
+	setFillColor :lightColor
+	setPenSize 0
+	right 180 / :numDots
+	repeat :numDots [
+		jumpForward :radius
+		circle :dotRadius
+		jumpTo :center
+		right 360 / :numDots
+	]
+	setTurtleState :oldState
+end
+
+to drawArcPairCircle :radius
+	localmake "oldState turtleState
+	localmake "center pos
+	localmake "oldHeading heading
+	localmake "numPairs 116
+	setFillColor :lightColor
+	setPenSize 0
+	repeat :numPairs [
+		setHeading :oldHeading - 0.5 + repcount * 360 / :numPairs
+		jumpForward :radius
+		right 128
+		arcPair :radius * 0.07 90
+		jumpTo :center
+	]
+	setTurtleState :oldState
+end
+
+to drawSides :radius
+	localmake "oldState turtleState
+	localmake "center pos
+	localmake "oldHeading heading
+	localmake "insetRadius :radius * 0.975
+	localmake "innerRadius :radius * 0.8
+	localmake "innerRadius1 :radius * 0.775
+	localmake "pathLength :radius - :innerRadius1
+	localmake "arcRadius :radius
+	localmake "numArcs 17
+	localmake "startAngle 20.5
+	localmake "len1 0.33
+	localmake "arcRadius1 (1 - 2 * :len1) / 2
+	localmake "path [
+		[:len1] [-90 0] [180 :arcRadius1] [-90 0] [:len1]
+	]
+	setPenSize :radius * 0.007
+	setPenColor :lightColor
+	repeat 2 [
+		localmake "sideHeading :oldHeading + (0.5 + repcount) * 360 / 2
+		repeat :numArcs [
+			localmake "heading1 :sideHeading + 40 * mix -1 1 repRatio
+			setHeading :heading1
+			jumpForward :innerRadius
+			localmake "startPos pos
+			left :startAngle
+			localmake "angle getArcLeftAngleToCircle :arcRadius :center :insetRadius
+			arcLeft :angle :arcRadius
+			jumpTo :startPos
+			setHeading :heading1 + :startAngle
+			arcRight :angle :arcRadius
+			jumpTo :center
+		]
+		repeat 2 [
+			localmake "sign sign repcount - 1.5
+			setHeading :sideHeading + 46 * mix -1 1 repRatio
+			jumpForward :innerRadius1
+			arcLines :path :pathLength * :sign
+			jumpTo :center
+		]	
+	]
+	setTurtleState :oldState
+end
+
+to drawTopBottom :radius
+	localmake "oldState turtleState
+	localmake "center pos
+	localmake "oldHeading heading
+	localmake "numLines 125
+	localmake "lineRadius :radius * 0.97
+	localmake "thickness1 :radius * 0.015
+	localmake "radius1 :radius - :thickness1 / 2
+	localmake "len1 0.053
+	localmake "arcRadius 0.045
+	localmake "arcAngle 120
+	localmake "arcAngle2 42.5
+	localmake "innerRadius 1 - :len1 * 2 - :arcRadius * 2 * sin :arcAngle / 2
+	localmake "path1 [
+		[90 0] [:arcAngle2 1] [90 0] [:len1] [:arcAngle / 2 0]
+		[-:arcAngle :arcRadius] [:arcAngle / 2 0] [:len1]
+		[90 0] [-:arcAngle2 :innerRadius]
+	]
+	localmake "lineSpan :lineRadius * 0.97 * sin :arcAngle2
+	localmake "path combine :path1 reverse :path1
+	localmake "circleAngle 43.9
+	localmake "circleDistance :radius1 * (1 + :innerRadius) / 2
+	setPenColor :lightColor
+	setPenSize :radius * 0.005
+	repeat 2 [
+		localmake "verticalHeading :oldHeading + repcount * 360 / 2
+		setHeading :verticalHeading
+		jumpForward :radius * 0.03
+		localmake "center2 pos
+		setHeading :verticalHeading - :arcAngle2
+		jumpTo :center2
+		jumpForward :radius
+		localmake "linePos1 pos
+		jumpTo :center2
+		setHeading :verticalHeading + :arcAngle2
+		jumpForward :radius
+		localmake "linePos2 pos
+		localmake "lines [[:linePos1 :center2] [:linePos2 :center2]]
+		jumpTo :center
+		repeat :numLines [
+			setHeading :verticalHeading
+			localmake "x :lineSpan * mix -1 1 repRatio
+			jumpRight :x
+			jumpForward sqrt :lineRadius * :lineRadius - :x * :x
+			setHeading :verticalHeading + 180
+			localmake "dc distanceToCircle :center :radius * 0.83
+			localmake "dl distanceToLines :lines
+			forward min :dc :dl
+			jumpTo :center
+		]
+	]
+	repeat 2 [
+		localmake "verticalHeading :oldHeading + repcount * 360 / 2
+		repeat 2 [
+			setHeading :verticalHeading + :circleAngle * mix -1 1 repRatio
+			jumpForward :circleDistance
+			setPenSize 0
+			setFillColor :darkColor
+			circle :radius * 0.06
+			setPenSize :radius * 0.005
+			setFillColor transparent
+			circle :radius * 0.018
+			setPenSize 0
+			setFillColor :lightColor
+			setHeading :oldHeading
+			jumpForward :radius * 0.01
+			circle :radius * 0.01
+			jumpTo :center
+		]
+	]
+
+	setPenSize :thickness1
+	setLineJoinStyle "miter
+	repeat 2 [
+		setHeading :oldHeading + repcount * 360 / 2
+		jumpForward :radius1
+		arcLines :path :radius1
+		jumpTo :center
+	]
+	setTurtleState :oldState
+end
+
+to drawOuterRing :radius
+	localmake "oldState turtleState
+	localmake "center pos
+	localmake "numOuterNotches 203
+	localmake "notchLength :radius * 0.07
+	setPenSize :radius * 0.09
+	setPenColor :lightColor
+	setFillColor transparent
+	localmake "outerRadius :radius - penSize / 2
+	circle :outerRadius
+	setPenSize :radius * 0.01
+	setLineCap "butt
+	setPenColor :darkColor
+	repeat :numOuterNotches [
+		jumpForward :outerRadius - :notchLength / 2
+		forward :notchLength
+		jumpTo :center
+		right 360 / :numOuterNotches
+	]
+
+	setTurtleState :oldState
+end
+
+; Inspired by:
+; https://ca.pinterest.com/pin/393783561182228788
+to davisCupCircle :height
+	localmake "oldState turtleState
+	localmake "innerRadiusFactor 0.255
+	localmake "radii [0.353 0.34 0.328 0.291 :innerRadiusFactor]
+	jumpForward :height / 2
+	drawInnerArcs :height * :innerRadiusFactor
+	drawDottedCircle :height * 0.274
+	drawArcPairCircle :height * 0.316
+	drawTopBottom :height * 0.447
+	drawSides :height * 0.455
+	drawOuterRing :height / 2
+
+	setPenColor :lightColor
+	setPenSize :height * 0.006
+	setFillColor transparent
+	repeat count :radii [
+		circle :height * item repcount :radii
+	]
+	setTurtleState :oldState
+end
+
+setScreenColor "black
+davisCupCircle 100

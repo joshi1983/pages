@@ -1,0 +1,40 @@
+; Inspired by flag at:
+; https://ca.pinterest.com/pin/568086940503219222/
+to dallasCountyFlag :height
+	localmake "oldState turtleState
+	localmake "oldHeading heading
+	localmake "width :height * 3 / 2
+	localmake "blueWidth :height / 2
+	localmake "starRadius :height * 0.19
+	localmake "innerStarRadius :starRadius * 0.96
+	localmake "dallasDarkBlue "#00448b
+	localmake "dallasLightBlue "#0092df
+	stripes :width :height [:dallasLightBlue "white]
+	jumpLeft (:width - :blueWidth) / 2
+	stripes :blueWidth :height [:dallasDarkBlue]
+	jumpForward :height / 2 - :starRadius * (1 - cos 180 / 5) / 2
+	setPenSize 0
+	setFillColor "white
+	regularStar :starRadius 5
+	localmake "center pos
+	setFillColor :dallasLightBlue
+	repeat 5 [
+		localmake "heading1 :oldHeading + repcount * 360 / 5
+		setHeading :heading1 + 180 / 5
+		jumpForward :height
+		localmake "linePos1 pos
+		jumpTo :center
+		setHeading :heading1
+
+		polyStart
+		jumpForward :innerStarRadius
+		right 180 - 18
+		jumpForward distanceToLine :linePos1 :center
+		polyEnd
+		jumpTo :center
+	]
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+dallasCountyFlag 100

@@ -1,0 +1,64 @@
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/Bellingham,_Washington#/media/File:Flag_of_Bellingham,_Washington.svg
+to bellinghamFlag :height
+	localmake "oldState turtleState
+	localmake "oldHeading heading
+	localmake "width :height * 5 / 3
+	localmake "bellinghamDarkGreen "#509E2F
+	localmake "bellinghamLightGreen "#6CC24A
+	localmake "starSeparation :height * 0.593
+	localmake "bluePath [
+		[0.255] [90 0.5]
+	]
+	localmake "waveWidth :height * 0.48
+	localmake "waveSeparation :height * 0.161
+	localmake "waveArcAngle 103
+	localmake "waveScale :waveWidth / 3 / (sin :waveArcAngle / 2) / 4 
+	stripes :width :height [
+		:bellinghamDarkGreen :bellinghamLightGreen
+		:bellinghamDarkGreen :bellinghamLightGreen
+	]
+	jumpForward :height / 2
+	localmake "center pos
+	jumpLeft :width / 2
+	right 90
+	setPenSize 0
+	setFillColor "#2C5697
+	drawArcLineShape [0.5 0
+		combine :bluePath reverse :bluePath
+	] :height
+
+	jumpTo :center
+	setHeading :oldHeading
+	jumpLeft :height * 0.486
+	localmake "waterCenter pos
+	jumpBackward :height * 0.302
+	setFillColor "white
+	repeat 2 [
+		roundIsoStar :height * 0.051 :height * 0.0255 4 :height * 0.0028 0
+		jumpForward :starSeparation
+	]
+	jumpTo :waterCenter
+	jumpBackward :height * 0.137
+	setLineJoinStyle "round
+	setLineCap "round
+	setPenSize :height * 0.024
+	setPenColor "white
+	repeat 3 [
+		localmake "waveCenter pos
+		jumpLeft :waveWidth / 2
+		right 90
+		repeat 3 [
+			arcLines [
+				[-:waveArcAngle / 2 1] [:waveArcAngle 1]
+				[-:waveArcAngle / 2 1]
+			] :waveScale
+		]
+		jumpTo :waveCenter
+		setHeading :oldHeading
+		jumpForward :waveSeparation
+	]
+	setTurtleState :oldState
+end
+
+bellinghamFlag 100

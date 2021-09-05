@@ -1,0 +1,21 @@
+// copied from: https://github.com/LorinczMate1990/web-logo/blob/main/examples/closure/closure.lgo
+learn factory {
+  new counter := 0
+  learn createCounterInstance {
+    learn callCounter {
+      counter := counter+1
+      return counter
+    }
+    return callCounter
+  }
+  return createCounterInstance
+}
+
+new createCounterInstance := factory
+new counter1 := createCounterInstance
+new counter2 := createCounterInstance
+
+rep 10 { counter1 }
+new val := counter2
+print val
+print counter2

@@ -1,0 +1,24 @@
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/Laredo,_Texas#/media/File:Flag_of_Laredo.svg
+to laredoTexasFlag :height
+	localmake "oldState turtleState
+	localmake "width :height * 3 / 2
+	localmake "redWidth :width / 3
+	localmake "starRadius :height * 0.14
+	localmake "separation :height * 0.32
+	stripes :width :height ["black "white]
+	jumpLeft (:width - :redWidth) / 2
+	stripes :redWidth :height ["#da121a]
+	setPenSize 0
+	jumpForward :height / 2 - :starRadius * (1 - cos 180 / 5) / 2
+	jumpBackward :separation
+	setFillColor "white
+	repeat 3 [
+		regularStar :starRadius 5
+		jumpForward :separation
+	]
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+laredoTexasFlag 100

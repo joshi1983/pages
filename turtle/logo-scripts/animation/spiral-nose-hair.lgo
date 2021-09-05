@@ -1,0 +1,78 @@
+to drawSpiral :scale :thicknessFactor :angleInterval :resultInfoAngle
+	localmake "oldState turtleState
+	localmake "arcRadius abs :scale
+	localmake "sign sign :scale
+	localmake "arcAngle :angleInterval * :sign
+	
+	setLineCap "round
+	setPenColor "black
+	setPenSize :arcRadius * :thicknessFactor
+	jumpBackward penSize / 2
+	localmake "accumulatedAngle 0
+	localmake "resultInfo []
+	repeat 100 [
+		setPenSize :arcRadius * :thicknessFactor
+		localmake "angle1 :resultInfoAngle - :accumulatedAngle 
+		ifelse and (empty? :resultInfo) (:angle1 < abs :arcAngle) [
+			arcLeft :sign * :angle1 :arcRadius
+			localmake "resultInfo [heading pos]
+			arcLeft :sign * ((abs :arcAngle) - :angle1) :arcRadius
+		] [
+			arcLeft :arcAngle :arcRadius
+		]
+		localmake "arcRadius :arcRadius * 0.96
+		localmake "accumulatedAngle :accumulatedAngle + abs :arcAngle
+	]
+	setTurtleState :oldState
+	output :resultInfo
+end
+
+setScreenColor "#333
+make "height 100
+image :height * 526 / 1169 :height 'weblogo://logo-scripts/images/nose-zoom/nose-start-image.jpg'
+make "startPositions [[-6.5 70.2] [1.5 70.3]]
+make "timeRatio interpolateRatio easeInOut min 1 animation.clampedTimeRatio * 1.1
+make "initialArcRadius mix 7 0.1 interpolateRatio easeOutCubic :timeRatio
+make "thicknessFactor mix 0.2 0.1 :timeRatio
+make "angleInterval mix 50 1 interpolateRatio easeInCubic :timeRatio
+make "branchAngle mix 135 170 :timeRatio
+make "branchArcRadius mix 5 -5 :timeRatio
+make "branchArcRadius2 mix 3 -7 :timeRatio
+right 180
+repeat count :startPositions [
+	make "sign sign repcount - 1.5
+	jumpTo item repcount :startPositions
+	setHeading 180 + :sign * mix 28 15 :timeRatio
+	make "branchInfo drawSpiral :initialArcRadius * :sign :thicknessFactor
+		:angleInterval :branchAngle
+	if :branchArcRadius > 0 [
+		jumpTo last :branchInfo
+		setHeading first :branchInfo
+		make "branchInfo drawSpiral -:branchArcRadius * :sign :thicknessFactor
+		:angleInterval / 2 240
+		if :branchArcRadius2 > 0 [
+			jumpTo last :branchInfo
+			setHeading first :branchInfo
+			drawSpiral :branchArcRadius2 * :sign :thicknessFactor
+		:angleInterval / 2 :branchAngle
+		]
+	]
+]
+
+to animation.snapshotstyle
+	output createPList2 [
+		["position.y 50]
+		["zoom.scale 9]
+	]
+end
+
+to animation.setup
+	localmake "minutes 0
+	localmake "seconds 5
+	; Edit this if you want to change the length of your animation.
+	localmake "duration :minutes * 60 + :seconds
+	output createPList2 [
+		["duration :duration]
+		["thumbnailTimestamp :duration]
+	]
+end

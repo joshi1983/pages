@@ -1,0 +1,45 @@
+; Inspired by a flag at:
+; https://en.wikipedia.org/wiki/Lone_Tree,_Colorado#/media/File:The_new_flag_of_Lone_Tree_selected_in_2025.png
+to loneTreeFlag :height
+	localmake "oldState turtleState
+	localmake "oldHeading heading
+	localmake "ltGreen "#06441c
+	localmake "ltGold "#a38400
+	localmake "radius :height * 0.32
+	localmake "width :height * 5 / 3
+	localmake "thickness :height * 0.06
+	localmake "squareSize :height * 0.07
+	localmake "len :height * 0.31
+	localmake "stepDistance (:len - :squareSize / 2) / 3 / cos 45
+	stripes :width :height [:ltGreen "white :ltGreen]
+	jumpForward :height / 2
+	jumpLeft :height / 5
+	setFillColor :ltGreen
+	setPenColor :ltGold
+	setPenSize :height * 0.025
+	circle :radius
+	jumpBackward :radius
+	setLineCap "butt
+	setPenSize :thickness
+	forward :height * 0.14
+	repeat 3 [
+		localmake "bottom pos
+		left 45
+		jumpForward :len
+		backward :len
+		right 90
+		forward :len
+		jumpTo :bottom
+		setHeading :oldHeading
+		jumpForward :stepDistance
+		localmake "len :len - :stepDistance * cos 45
+	]
+	setFillColor :ltGold
+	setPenSize 0
+	left 45
+	square :squareSize
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+loneTreeFlag 100

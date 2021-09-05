@@ -1,0 +1,83 @@
+to getPath :heightFactor
+	localmake "path [
+		[-90 0] [0.5] [90 0] [:heightFactor] [45 0] [0.5 / cos 45] [45 0]
+	]
+	output combine :path reverse :path
+end
+
+to drawTree :height
+	localmake "oldState turtleState
+	localmake "offset1 :height * 0.24
+	localmake "branchHeight :height * 0.072
+	localmake "branchWidthIncrement :height * 0.063
+	localmake "branchWidth :height * 0.1
+	localmake "branchStep :height * 0.1
+	localmake "numSteps 9
+	stripes :height * 0.075 :height / 2 ["#502d16]
+	setPenSize 0
+	setFillColor "#005a30
+	jumpForward :offset1
+	isoTrapezoid :height * 0.4 :height * 0.035 :height - :offset1
+	jumpForward :height - :offset1 - :height * 0.155
+	repeat :numSteps [
+		isoTrapezoid :branchWidth :branchWidth + :branchStep :branchHeight
+		jumpBackward :branchHeight
+		localmake "branchWidth :branchWidth + :branchWidthIncrement
+	]
+	localmake "branchWidth3 :branchWidth - :branchWidthIncrement
+	localmake "numSteps2 :numSteps + 1
+	localmake "pos1 pos
+	jumpForward :branchHeight * 0.9
+	isoTrapezoid :branchWidth3 :branchWidth3 - :branchWidthIncrement * :numSteps2 :branchHeight * :numSteps2
+	jumpTo :pos1
+
+	localmake "branchWidth2 :branchWidth * 0.4
+	localmake "separation :branchWidth - :branchWidth2
+	jumpLeft :separation / 2
+	repeat 2 [
+		isoTrapezoid :branchWidth2 :branchWidth2 + :branchStep :branchHeight
+		jumpRight :separation
+	]
+	
+	setTurtleState :oldState
+end
+
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/Bellingham,_Washington#/media/File:Flag_of_Bellingham,_Washington.svg
+to newEnglandAcadianFlag :height
+	localmake "oldState turtleState
+	localmake "width :height * 1.39
+	localmake "redWidth :height * 0.681
+	localmake "whiteWidth :height * 0.5 + :width / 2 - :redWidth
+	localmake "blueWidth :width - :redWidth - :whiteWidth
+	localmake "whitePath getPath :whiteWidth / :height
+	localmake "bluePath getPath :blueWidth / :height
+	localmake "starRadius :height * 0.11
+	jumpRight (:width - :redWidth) / 2
+	stripes :redWidth :height ["#d00c27]
+	jumpLeft :redWidth / 2 + :whiteWidth
+	jumpForward :height / 2
+	right 90
+	setPenSize 0
+	setFillColor "white
+	drawArcLineShape [0 0
+		:whitePath
+	] :height
+	jumpBackward :blueWidth
+	setFillColor "#003597
+	drawArcLineShape [0 0
+		:bluePath
+	] :height
+	jumpForward :height * 0.256
+	left 90
+	setFillColor "#ffd800
+	jumpForward :starRadius * (1 - cos 180 / 5) / 2
+	regularStar :starRadius 5
+	jumpRight :height * 0.6185
+	jumpBackward :height * 0.133
+	drawTree :height * 0.25
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+newEnglandAcadianFlag 100

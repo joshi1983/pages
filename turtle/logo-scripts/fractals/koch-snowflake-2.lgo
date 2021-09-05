@@ -1,0 +1,57 @@
+to kochForward :len
+	ifelse :len < 0.5 [
+		forward :len
+	] [
+		localmake "len2 :len / 3
+		localmake "len3 :len2 / 2 / sin 30
+		kochForward :len2
+		left 60
+		kochForward :len3
+		right 120
+		kochForward :len3
+		left 60
+		kochForward :len2
+	]
+end
+
+to kochSnowFlake :radius
+	localmake "oldState turtleState
+	localmake "len :radius * 2 / cos 30
+	jumpForward :radius
+	right 150
+	polyStart
+	repeat 3 [
+		kochForward :len
+		right 120
+	]
+	polyEnd	
+
+	setTurtleState :oldState
+end
+
+; Inspired by:
+; https://ca.pinterest.com/pin/182888434861015842
+to koch2 :height
+	localmake "oldState turtleState
+	setPenSize 0
+	jumpForward :height / 2
+	localmake "center pos
+	setFillColor "black
+	right 180 / 6
+	repeat 6 [
+		localmake "radius :height * 0.00178
+		jumpForward :radius * 3
+		repeat 4 [
+			localmake "newRadius :radius * 3
+			jumpForward (:radius + :newRadius) * 3 / 2
+			kochSnowFlake :newRadius
+			localmake "radius :newRadius
+		]
+		jumpTo :center
+		right 360 / 6
+	]
+
+	setTurtleState :oldState
+end
+
+koch2 100

@@ -1,0 +1,25 @@
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/Gagauzia#/media/File:Flag_of_Gagauzia.svg
+to gagauziaFlag :height
+	localmake "oldState turtleState
+	localmake "width :height * 2
+	localmake "blueColor "#004080
+	localmake "starRadius :height * 0.075
+	localmake "starSeparation :height * 0.3
+	stripes :width :height ["#ff001a "white :blueColor :blueColor :blueColor]
+	jumpForward :height * 7 / 10
+	jumpLeft :height * 0.44
+	setPenSize 0
+	setFillColor "#ffe540
+	regularStar :starRadius 5
+	jumpLeft :height * 0.26
+	jumpBackward :starSeparation / 2
+	repeat 2 [
+		regularStar :starRadius 5
+		jumpForward :starSeparation
+	]	
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+gagauziaFlag 100

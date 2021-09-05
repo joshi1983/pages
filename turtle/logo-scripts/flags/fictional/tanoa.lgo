@@ -1,0 +1,44 @@
+; Inspired by flag at:
+; https://www.reddit.com/r/vexillology/comments/8m4g1u/flag_of_the_province_of_tanoa_from_the_game_arma_3/
+; Tanoa is a fictional province in a game called Arma 3.
+to tanoaFlag :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "width :height * 3 / 2
+	localmake "colors ["#08680f "yellow "white]
+	stripes :width :height ["#5074ce]
+	jumpLeft :height * 0.549
+	jumpForward :height * 0.822
+	localmake "squareCenter pos
+	setPenSize 0
+	setFillColor "white
+	repeat 4 [
+		jumpForward :height * 0.075
+		right 45
+		square :height * 0.055
+		jumpTo :squareCenter
+		right 45
+	]
+	repeat count :colors [
+		localmake "y1 :height * item repcount [0.023 0.062 0.1135]
+		localmake "y2 :height * item repcount [0.1755 0.38 0.637]
+		localmake "leftHeight :height * item repcount [0.031 0.045 0.046]
+		jumpTo :oldPos
+		jumpLeft :width / 2
+		jumpForward :y1
+		localmake "leftBottom pos
+		jumpForward :leftHeight
+		localmake "leftTop pos
+		jumpTo :oldPos
+		jumpRight :width / 2
+		jumpForward :y2
+		localmake "rightBottom pos
+		jumpForward :height * item repcount [0.175 0.22 0.22]
+		setFillColor item repcount :colors
+		polygon [:leftBottom :leftTop pos :rightBottom]
+	]
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+tanoaFlag 100
