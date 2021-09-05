@@ -1,0 +1,28 @@
+; Inspired by flag at:
+; https://commons.wikimedia.org/wiki/File:Bandera_de_Trinidad,_Cuba.png
+to trinidadCubaFlag :height
+	localmake "oldState turtleState
+	localmake "width :height * 3 / 2
+	localmake "blueHeight :height * 0.28
+	localmake "btBlue "#002590
+	localmake "starRadius :height * 0.175
+	jumpForward :height / 2
+	localmake "center pos
+	setPenSize 0
+	setFillColor "white
+	rect :width :height * 0.9
+	repeat 2 [
+		jumpForward :height / 2 - :blueHeight
+		stripes :width :blueHeight [:btBlue]
+		jumpTo :center
+		right 180
+	]
+	jumpLeft :height * 0.495
+	setFillColor "#cc0d0d
+	jumpBackward :starRadius * (1 - cos 180 / 5) / 2
+	regularStar :starRadius 5
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+trinidadCubaFlag 100

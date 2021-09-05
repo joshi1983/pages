@@ -1,0 +1,50 @@
+; Inspired by a flag at:
+; https://en.wikipedia.org/wiki/File:Flag_of_Evenks.svg
+to evenksPeopleFlag :height
+	localmake "oldState turtleState
+	localmake "width :height * 3 / 2
+	localmake "patternHeight :height * 0.2415
+	localmake "thickness1 0.127
+	localmake "thickness2 0.13
+	localmake "angle1 37.4
+	localmake "angle2 90 - :angle1
+	localmake "len1 1 / cos :angle1
+	localmake "len2 0.696
+	localmake "len3 :len2 - :thickness1 * (tan :angle1) - :thickness2 / (sin :angle2)
+	localmake "len4 :len1 - :thickness1 * (tan :angle1) - :thickness2 / (sin :angle2)
+	localmake "offset :patternHeight * (:len1 - :len2) * cos :angle1
+	localmake "xOffset -0.282
+	stripes :width :height ["#0094de "black "white]
+	jumpForward :height * 5 / 6
+	setPenSize 0
+	setFillColor "#de2921
+	circle :height * 0.12
+	jumpBackward :height / 3 - :height * 0.133
+	localmake "startMiddle pos
+	right 180
+	setPenSize 0
+	setFillColor "white
+	repeat 2 [
+		localmake "sign sign repcount - 1.5
+		drawArcLineShape [:xOffset 0
+			[[-:angle1 0] [:len1] [:angle1 * 2 - 180 0] [:len2] [-:angle1 - 90 0]
+			[:thickness1 / cos :angle1] [:angle1 - 90 0]
+			[:len3] [180 - :angle1 * 2 0] [:len4]]
+		] :patternHeight * :sign
+		jumpTo :startMiddle
+		jumpForward :offset
+		jumpRight :sign * :patternHeight * (:xOffset + tan :angle1)
+		localmake "pos1 pos
+		repeat 2 [
+			localmake "sign sign repcount - 1.5
+			jumpRight :patternHeight * 0.085 * :sign
+			parallelogram :patternHeight * 0.13 :patternHeight * 0.21 :sign * :angle1
+			jumpTo :pos1
+		]
+		jumpTo :startMiddle
+	]
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+evenksPeopleFlag 100

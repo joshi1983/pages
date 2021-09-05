@@ -1,0 +1,49 @@
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/Flag_of_Denver#/media/File:Flag_of_Denver,_Colorado.svg
+to denverFlag :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "oldHeading heading
+	localmake "width :height * 5 / 3
+	localmake "mountainPath [[-42 0] [0.747] [-96 0]]
+	stripes :width :height ["white]
+	setPenSize 0
+	repeat 2 [
+		localmake "sign sign repcount - 1.5
+		localmake "signedHeight :sign * :height
+		jumpRight :sign * :width / 2
+		localmake "cornerPos pos
+		jumpForward :height
+		localmake "topCorner pos
+
+		setFillColor "#bf0a30
+		jumpTo :oldPos
+		polyStart
+		arcLines :mountainPath :signedHeight
+		jumpForward distanceToLine :cornerPos :topCorner
+		jumpTo :cornerPos
+		polyEnd
+
+		setFillColor "#002868
+		jumpTo :oldPos
+		setHeading :oldHeading
+		jumpForward :height * 0.2
+		polyStart
+		arcLines :mountainPath :signedHeight
+		jumpForward distanceToLine :cornerPos :topCorner
+		jumpTo :topCorner
+		setHeading :oldHeading
+		jumpLeft :sign * :width * 0.6
+			; 0.6 instead of 0.5 to create a little overlap.
+			; We want to prevent a faint artifact line appearing in the middle.
+		polyEnd
+		jumpTo :oldPos
+	]
+	jumpForward :height * 0.722
+	setFillColor "#ffd700
+	circle :height * 0.182
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+denverFlag 100

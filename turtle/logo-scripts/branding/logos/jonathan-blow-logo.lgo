@@ -1,0 +1,52 @@
+make "pixelData [
+'----##--###'
+'----##---##'
+'---------##'
+'---###---####'
+'----##---##-##'
+'----##---##--##'
+'----##---##--##'
+'----##---##--##'
+'----##---#####'
+'##--##'
+'##--##'
+'-####'
+]
+
+; Inspired by logo at:
+; https://www.youtube.com/@JonathanBlowClips
+to jonathanBlowLogo :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "jbLightGreen "#6effbb
+	localmake "jbDarkGreen "#00fe84
+	localmake "greenGradientStops createPList2 [
+		[0.4 :jbDarkGreen]
+		[0.5 :jbLightGreen]
+		[0.6 :jbDarkGreen]
+	]
+	localmake "pixelHeight :height * 0.038
+	localmake "pixelWidth :height * 0.035
+	stripes :height :height ["black]
+	jumpForward :height
+	setFillGradient createLinearGradient :oldPos pos :greenGradientStops "pad
+	jumpBackward :height * 0.288
+	jumpLeft :height * 0.245
+	setPenSize 0
+	repeat count :pixelData [
+		localmake "lineStart pos
+		localmake "line item repcount :pixelData
+		repeat count :line [
+			localmake "c item repcount :line
+			if :c = "# [
+				rect :pixelWidth :pixelHeight
+			]
+			jumpRight :pixelWidth
+		]
+		jumpTo :lineStart
+		jumpBackward :pixelHeight
+	]
+	setTurtleState :oldState
+end
+
+jonathanBlowLogo 100

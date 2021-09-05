@@ -1,0 +1,31 @@
+; Inspired by flag at:
+; https://milwaukeeflag.com/symbolism/
+to milwaukeeFlag :height
+	localmake "oldState turtleState
+	localmake "width :height * 5 / 3
+	localmake "mBlue "#0d223f
+	localmake "radius :height / 3
+	localmake "stepHeight :radius / 5
+	localmake "halfCircleShape [1 0
+		[[180 1]]
+	]
+	stripes :width :height [:mBlue "#f7a81b]
+	jumpForward :height / 2
+	setPenSize 0
+	setFillColor "white
+	drawArcLineShape :halfCircleShape :radius
+	setFillColor "#00a7e1
+	right 180
+	drawArcLineShape :halfCircleShape :radius
+
+	setLineCap "butt
+	setPenSize :width
+	setPenColor :mBlue
+	repeat 2 [
+		jumpForward :stepHeight
+		forward :stepHeight
+	]
+	setTurtleState :oldState
+end
+
+milwaukeeFlag 100

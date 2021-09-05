@@ -1,0 +1,42 @@
+; Inspired by logo at:
+; https://www.historymuseum.ca
+to canadianMuseumOfHistoryLogo :height
+	localmake "oldState turtleState
+	localmake "oldHeading heading
+	localmake "midHeight1 :height * 0.31
+	localmake "midWidth :height * 0.3
+	localmake "bottomWidth :height * 0.31
+	jumpForward :midHeight1
+	jumpLeft :midWidth / 2
+	setFillColor "#e1261c
+	setPenSize 0
+	localmake "leftPos pos
+	jumpRight :midWidth
+	polyStart
+	localmake "rightPos pos
+	jumpBackward :midHeight1
+	jumpRight :bottomWidth
+	jumpForward :height
+	left 102
+	arcLeft 55 :height
+	polyEnd
+
+	jumpTo :leftPos
+	setHeading :oldHeading
+	setFillColor "black
+	polyStart
+	jumpBackward :midHeight1
+	jumpLeft :bottomWidth
+	jumpForward :height * 0.77
+	right 100
+	localmake "d distance :rightPos
+	localmake "arcAngle 60
+	localmake "arcRadius :d / 2 / sin :arcAngle / 2
+	setHeading (towards :rightPos) - :arcAngle / 2
+	arcRight :arcAngle :arcRadius
+	polyEnd
+
+	setTurtleState :oldState
+end
+
+canadianMuseumOfHistoryLogo 100

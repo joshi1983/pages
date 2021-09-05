@@ -1,0 +1,53 @@
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/Hillsboro,_Oregon#/media/File:Flag_of_Hillsboro,_Oregon.jpg
+to hillsboroFlag :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "oldHeading heading
+	localmake "width :height * 7 / 4
+	localmake "offset :height * 0.264
+	localmake "leftWidth (:width / 2) - :offset
+	localmake "hbDarkGreen "#058343
+	localmake "hbLightGreen "#51a746
+	localmake "hbYellow "#f6cf1c
+	localmake "flowerSize :height * 0.24
+	localmake "whiteOffset :height * 0.05
+	stripes :width :height [:hbDarkGreen :hbLightGreen]
+	jumpLeft (:width - :leftWidth) / 2
+	stripes :leftWidth :height [:hbLightGreen :hbDarkGreen]
+
+	jumpTo :oldPos
+	jumpForward :height / 2
+	jumpLeft :offset
+	localmake "center pos
+	setFillColor "#263b7c
+	setPenSize :height * 0.038
+	setPenColor :hbYellow
+	circle :height * 0.345
+
+	setFillColor "#84c078
+	setPenSize 0
+	right 180 / 6
+	repeat 3 [
+		jumpBackward :whiteOffset
+		arcPair :flowerSize + :whiteOffset 110
+		jumpTo :center
+		right 360 / 3
+	]
+
+	setFillColor "white
+	setPenSize 0
+	setHeading :oldHeading - 180 / 6
+	repeat 3 [
+		jumpBackward :whiteOffset
+		arcPair :flowerSize + :whiteOffset 110
+		jumpTo :center
+		right 360 / 3
+	]
+
+	setFillColor penColor
+	circle :height * 0.04
+	setTurtleState :oldState
+end
+
+hillsboroFlag 100

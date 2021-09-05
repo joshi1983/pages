@@ -1,0 +1,28 @@
+' copied from: https://www.c64va.pro/ultimate-basic.html
+' rosette.ub - rings of circles around the middle of the screen
+sub rosette(size)
+  var a = 0
+  loop 24
+    var x: word = 96
+    x = x + (cos(a) shr 1)
+    var y = 36 + (sin(a) shr 1)
+    color pen 2 + rnd(14)
+    circle x, y, size
+    a = a + 11
+  end
+end
+
+color border 0
+color bg 0
+graphics on
+gcls
+display on
+
+var r = 0
+for r = 8 to 32 step 12
+  rosette r
+next
+
+sound 0, $1C00, 10
+waitkey
+graphics off

@@ -1,0 +1,37 @@
+; Inspired by flag at:
+; https://upload.wikimedia.org/wikipedia/commons/5/57/Flag_of_Kelley%2C_Iowa.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original
+to kelleyIowaFlag :height
+	localmake "oldState turtleState
+	localmake "width :height * 1.388
+	localmake "kelleyBlue "#0A1F62
+	localmake "thickness :height * 0.04
+	stripes :width :height ["#BA0C2F]
+	jumpForward :height / 2
+	setPenSize 0
+	setFillColor "white
+	rect :width :height / 3
+	setFillColor :kelleyBlue
+	rect :width :height / 3 - :thickness * 2
+	setLineJoinStyle "miter
+	setPenSize :height * 0.052
+	setPenColor "white
+	jumpLeft :height * 0.231
+	localmake "center pos
+	localmake "points []
+	repeat 4 [
+		localmake "index 1 + modulo repcount 2
+		jumpForward :height * item :index [0.345 0.4071]
+		queue2 "points pos
+		jumpTo :center
+		right 45
+		jumpForward :height * 0.13
+		queue2 "points pos		
+		jumpTo :center
+		right 45
+	]
+	polygon :points	
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+kelleyIowaFlag 100
