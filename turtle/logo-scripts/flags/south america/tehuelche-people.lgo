@@ -1,0 +1,38 @@
+; Inspired by flag at:
+; https://en.wikipedia.org/wiki/Tehuelche_people#/media/File:Flag_of_the_Tehuelche_People.svg
+to tehuelchePeopleFlag :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "width :height * 1.762
+	localmake "sideColors ["#933D00 "#02A4EF]
+	localmake "stars [
+		[-0.11 0.414] [0.1145 0.4215] [-0.031 0.233]
+		[0.3677 0.1127]
+	]
+	stripes :width :height ["white]
+	setPenSize 0
+	setFillColor "black
+	isoTriangle :width :height
+	repeat 2 [
+		localmake "sign sign repcount - 1.5
+		setFillColor item repcount :sideColors
+		jumpRight :sign * :width / 2
+		polyStart
+		jumpForward :height / 2
+		jumpLeft :height * 0.685 * :sign
+		polyEnd
+		jumpTo :oldPos
+	]
+	setFillColor "#FCDD09
+	repeat count :stars [
+		localmake "starInfo item repcount :stars
+		jumpRight :height * first :starInfo
+		jumpForward :height * item 2 :starInfo
+		regularStar :height * 0.021 6
+		jumpTo :oldPos
+	]
+	setTurtleState :oldState
+end
+
+setScreenColor "#ddd
+tehuelchePeopleFlag 100

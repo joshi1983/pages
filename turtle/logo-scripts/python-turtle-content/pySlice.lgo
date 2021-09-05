@@ -1,0 +1,14 @@
+; Intended to work similar to Python's trinary slice operator(:)
+; For example, x[0:10:2] or x[::2]
+to pySlice :list :start :stop :step
+	localmake "result []
+	if and (:stop < :start) (:step > 0)  [
+		localmake "stop -1 + count :list
+	]
+	for ["i :start :stop :step] [
+		queue2 "result item 1 + :i :list
+		; The 1 + is because Python's lists start at index 0.
+		; WebLogo's lists start at index 1.
+	]
+	output :result
+end
