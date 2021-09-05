@@ -1,0 +1,39 @@
+; Inspired by logo at:
+; https://airisk.mit.edu
+to madeiraFlag :height
+	localmake "oldState turtleState
+	localmake "width :height * 3 / 2
+	localmake "madeiraBlue "#263E78
+	localmake "madeiraRed "#DA291C
+	localmake "len :height * 2 / 5
+	localmake "redWidth :height * 0.1
+	localmake "isotrapezoidHeight :height * 0.05
+	jumpLeft :width / 2
+	jumpForward :height / 2
+	right 90
+	stripes :height :width [:madeiraBlue "#FFD700 :madeiraBlue]
+
+	jumpForward :width / 2
+	localmake "center pos
+	setPenSize 0
+	setFillColor :madeiraRed
+	repeat 2 [
+		rect :redWidth :len
+		right 90
+	]
+	setFillColor "white
+	repeat 2 [
+		rect :height * 0.033 :len
+		right 90
+	]
+	setFillColor :madeiraRed
+	repeat 4 [
+		jumpForward :len / 2 - :isotrapezoidHeight
+		isoTrapezoid :redWidth :redWidth + :isotrapezoidHeight * 2 :isotrapezoidHeight
+		jumpTo :center
+		right 90
+	]
+	setTurtleState :oldState
+end
+
+madeiraFlag 100

@@ -1,0 +1,91 @@
+; Made following instructions at:
+; https://en.wikipedia.org/wiki/Flag_of_North_Korea#/media/File:Flag_of_North_Korea_(construction_sheet).svg
+; and
+; https://en.wikipedia.org/wiki/Flag_of_North_Korea
+to northKoreaFlag :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "width :height * 72 / 36
+	localmake "d :height * 16 / 36
+	localmake "blueColor "#024FA2
+	localmake "redColor "#ED1C27
+
+
+	setLineCap "butt
+	setPenSize :width
+	setPenColor "white
+	forward :height
+	jumpBackward :height
+
+	; Draw background colors
+	setPenColor :blueColor
+	forward :height * 6 / 36
+	jumpForward :height / 36
+	setPenColor :redColor
+	forward :height * 22 / 36
+	jumpForward :height / 36
+	setPenColor :blueColor
+	forward :height * 6 / 36
+
+	jumpTo :oldPos
+	jumpForward :height / 2
+	jumpLeft :width * (72 / 2 - 24) / 72
+	setFillColor "white
+	setPenSize 0
+	circle :d / 2
+	setFillColor :redColor
+	
+	regularStar :d / 2 5
+
+	setTurtleState :oldState
+end
+
+; Inspired by flag at:
+; https://ca.pinterest.com/pin/879679739736640409/
+; It looks to be more of a proposal than anything official
+; since I couldn't find the flag referenced elsewhere.
+to northKoreaSpaceForcesFlag :height
+	localmake "oldState turtleState
+	localmake "width :height * 1.777
+	localmake "nkBlue "#0d3e79
+	localmake "nkRed "#ce0821
+	localmake "thickness :height * 0.03
+	localmake "starRadius (:height / 2 - :thickness) / (1 + cos 180 / 5)
+	stripes :width :height [:nkBlue :nkRed :nkRed :nkBlue]
+	jumpForward :height / 2
+	localmake "center pos
+	setPenSize 0
+	setFillColor "white
+	repeat 2 [
+		jumpForward :height / 4
+		rect :width :thickness
+		jumpTo :center
+		right 180
+	]
+	jumpLeft :height * 0.25
+	jumpBackward :starRadius * (1 - cos 180 / 5) / 2
+	regularStar :starRadius 5
+	setFillColor :nkRed
+	localmake "starCenter pos
+	localmake "innerRadius :starRadius - :thickness / sin 18 
+	jumpForward :innerRadius
+	localmake "starTop pos
+	polyStart
+	right 180 - 18
+	jumpForward 2 * :innerRadius * cos 18
+	right 180 - 36
+	localmake "bottomLen distanceToLine :starCenter :starTop
+	jumpForward :bottomLen
+	left 90 - 18
+	jumpForward :bottomLen
+	polyEnd
+	setTurtleState :oldState
+end
+
+setScreenColor "gray
+make "height 100
+make "separation :height * 5
+jumpLeft :separation / 2
+northKoreaFlag :height
+jumpRight :separation
+northKoreaSpaceForcesFlag :height
