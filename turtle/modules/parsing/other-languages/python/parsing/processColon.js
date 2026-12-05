@@ -6,7 +6,7 @@ const noCodeBlockPreviousTypes = new Set([
 	ParseTreeTokenType.CLASS,
 	ParseTreeTokenType.CODE_BLOCK,
 	ParseTreeTokenType.DICTIONARY_KEY_VALUE_PAIR,
-	//ParseTreeTokenType.LIST_LITERAL,
+	ParseTreeTokenType.LIST_LITERAL,
 	ParseTreeTokenType.SUBSCRIPT,
 	ParseTreeTokenType.TREE_ROOT
 ]);

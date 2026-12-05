@@ -10,6 +10,11 @@ const typesExpectingCommas = new Set([
 	ParseTreeTokenType.TUPLE_LITERAL
 ]);
 
+const goodPrevParentTypes = new Set([
+	ParseTreeTokenType.CODE_BLOCK,
+	ParseTreeTokenType.TREE_ROOT
+]);
+
 const badPreviousTypes = new Set([
 	ParseTreeTokenType.BINARY_OPERATOR,
 	ParseTreeTokenType.CODE_BLOCK,
@@ -24,6 +29,7 @@ const badPreviousTypes = new Set([
 	ParseTreeTokenType.LONG_STRING_LITERAL,
 	ParseTreeTokenType.NUMBER_LITERAL,
 	ParseTreeTokenType.SEMICOLON,
+	ParseTreeTokenType.SLICE_OPERATOR,
 	ParseTreeTokenType.STRING_LITERAL,
 	ParseTreeTokenType.TREE_ROOT,
 	ParseTreeTokenType.UNARY_OPERATOR,
@@ -43,18 +49,34 @@ function shouldAddCommaExpression(prev) {
 }
 
 function isGoodPrevious(prev) {
+	if (prev.parentNode === null)
+		return true;
+
 	if (badPreviousTypes.has(prev.type))
 		return false;
-	
-	return true;
+
+	if (typesExpectingCommas.has(prev.type))
+		return true;
+
+	const parent = prev.parentNode;
+	if (goodPrevParentTypes.has(parent.type) &&
+	shouldAddCommaExpression(prev))
+		return true;
+
+	return false;
 }
 
 function getGoodPrevious(prev) {
-	let tok = prev;
-	while (tok !== undefined && !isGoodPrevious(tok))
-		tok = tok.children[tok.children.length - 1];
-	if (tok !== undefined)
-		return tok;
+	let children = prev.children;
+	while (children.length !== 0) {
+		const last = children[children.length - 1];
+		if (shouldAddCommaExpression(last))
+			return last;
+
+		children = last.children;
+	}
+	while (!isGoodPrevious(prev))
+		prev = prev.parentNode;
 	
 	return prev;
 }

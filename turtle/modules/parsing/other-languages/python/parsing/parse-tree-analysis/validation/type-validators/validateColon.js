@@ -9,7 +9,6 @@ const goodParentTypes = new Set([
 	ParseTreeTokenType.FOR_LOOP,
 	ParseTreeTokenType.FUNCTION_DEFINITION,
 	ParseTreeTokenType.IF_STATEMENT,
-	ParseTreeTokenType.SUBSCRIPT,
 	ParseTreeTokenType.TRY,
 	ParseTreeTokenType.WITH,
 	ParseTreeTokenType.WHILE_LOOP
