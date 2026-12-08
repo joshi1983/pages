@@ -2,8 +2,19 @@
 ; For example, x[0:10:2] or x[::2]
 to pySlice :list :start :stop :step
 	localmake "result []
-	if and (:stop < :start) (:step > 0)  [
-		localmake "stop -1 + count :list
+	if :stop = false  [
+		ifelse :step > 0 [
+			localmake "stop -1 + count :list
+		] [
+			localmake "stop 0
+		]
+	]
+	if :start = false  [
+		ifelse :step < 0 [
+			localmake "start -1 + count :list
+		] [
+			localmake "start 0
+		]
 	]
 	for ["i :start :stop :step] [
 		queue2 "result item 1 + :i :list

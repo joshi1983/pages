@@ -124,12 +124,12 @@ print len(numpy.ones(2))`, 'messages': ['2']},
 			'code': `print(['a', 'b', 'c', 'd', 'e'][::3])`,
 			'messages': [`[a d]`]
 			// Python prints ['a', 'd']
-		},/*
+		},
 		{
 			'code': `print(['a', 'b', 'c', 'd', 'e'][::-1])`,
 			'messages': [`[e d c b a]`]
 			// Python prints ['e', 'd', 'c', 'b', 'a']
-		},*/
+		},
 	];
 	processTranslateExecuteCases(cases, logger);
 };

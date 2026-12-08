@@ -70,6 +70,20 @@ function testParameters(logger) {
 	fd :x
 end`, 'requiredTypes': 'num(finite)', 'assignedTypes': ''
 		},
+		{'code': `to p :x\n
+	if :x = false [
+		localmake "x 10
+	]
+	fd :x
+end`, 'requiredTypes': 'bool|num', 'assignedTypes': ''
+		},
+		{'code': `to p :x\n
+	if :x = true [
+		localmake "x 10
+	]
+	fd :x
+end`, 'requiredTypes': 'bool|num', 'assignedTypes': ''
+		},
 	];
 	cases.forEach(function(caseInfo, index) {
 		const cached = getCachedParseTreeFromCode(caseInfo.code, logger);
