@@ -13,6 +13,7 @@ export function testTranslateCommands(logger) {
 		{'in': 'r 100', 'out': 'right 100'},
 		{'in': 'right 100', 'out': 'right 100'},
 		{'in': 'rep 100 {}', 'out': 'repeat 100 [ ]'},
+		{'in': 'pencolor 0 0 0', 'out': 'setPenColor [0 0 0]'},
 		{'in': 'f 1; l 2;', 'out': 'forward 1 left 2'}
 	];
 	testInOutPairs(cases, translateLorinczWebLogoToWebLogo, logger);
