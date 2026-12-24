@@ -12,10 +12,16 @@ export function testAddScopesForPropertyLists(logger) {
 	const cases = [
 		{'code': ''},
 		{'code': 'make "x createPList\nsetProperty "x 0 "red\nprint :x\nsetProperty "x 0.5 "brown'},
+		{'code': 'make "x createPList\nsetProperty2 :x 0 "red\nprint :x\nsetProperty2 :x 0.5 "brown'},
 		{'code': 'make "x createPList\nprint :x', 'singleValue': new Map()},
-		{'code': 'make "x createPList\nsetProperty "x 0 "red\nprint :x', 'singleValue': new Map([[0, "red"]])},
-		{'code': 'make "x createPList\nsetProperty "x 0 "red\nsetProperty "x 1 "blue\nprint :x', 'singleValue': new Map([[0, "red"], [1, "blue"]])},
+		{'code': 'make "x createPList\nsetProperty "x 0 "red\nprint :x',
+			'singleValue': new Map([[0, "red"]])},
+		{'code': 'make "x createPList\nsetProperty "x 0 "red\nsetProperty "x 1 "blue\nprint :x',
+			'singleValue': new Map([[0, "red"], [1, "blue"]])},
+		{'code': 'make "x createPList\nsetProperty2 :x 0 "red\nsetProperty2 :x 1 "blue\nprint :x',
+			'singleValue': new Map([[0, "red"], [1, "blue"]])},
 		{'code': 'make "x createPList2 []\nsetProperty "x 0 "red\nprint :x\nsetProperty "x 0.5 "brown'},
+		{'code': 'make "x createPList2 []\nsetProperty2 :x 0 "red\nprint :x\nsetProperty2 :x 0.5 "brown'},
 	];
 	cases.forEach(function(caseInfo, index) {
 		const cachedParseTree = getCachedParseTreeFromCode(caseInfo.code, logger);

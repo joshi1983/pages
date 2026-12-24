@@ -4,13 +4,13 @@ import { naiveStripComments as webLogoCodeNaiveStripComments } from
 '../../../naiveStripComments.js';
 
 const unlikelyExpressions = [
-/\nimport\s/, // Python import statement
-/\n;/, // comment in most Logo variants
+	/\nimport\s/, // Python import statement
+	/\n;/, // comment in most Logo variants
 ];
 const likelyRegexes = [
-/(^|\s)Turtle\s*\.\s*(Angle|CreateFigure|DirectTurn|FillFigure|Hide|MoveTo|PenDown|PenUp|Show|Speed|TurnRight|UseAnimation|Width)/,
-/(^|\s)GW\s*\.\s*(BackgroundColor|FullScreen|Height|Width)/,
-/(^|\s)GraphicsWindow\s*\.\s*(Left|SetPixel|Top)/,
+	/(^|\s)Turtle\s*\.\s*(Angle|CreateFigure|DirectTurn|FillFigure|Hide|MoveTo|PenDown|PenUp|Show|Speed|TurnRight|UseAnimation|Width)/,
+	/(^|\s)GW\s*\.\s*(BackgroundColor|FullScreen|Height|Width)/,
+	/(^|\s)GraphicsWindow\s*\.\s*(Left|SetPixel|Top)/,
 ];
 
 function naiveStripComments(code) {
