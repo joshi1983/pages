@@ -1,0 +1,170 @@
+make "darkWarmColor "#821
+make "lightWarmColor "#fba
+
+to drawDisc :diameter
+	localmake "oldState turtleState
+	localmake "radius :diameter / 2
+	localmake "colorStops createPList2 [
+		[0 :darkWarmColor]
+		[1 :lightWarmColor]
+	]
+	setPenSize 0
+	jumpForward :radius
+	localmake "center pos
+	right 45
+	jumpBackward :radius
+	localmake "fromPos pos
+	jumpForward :diameter
+	setFillGradient createLinearGradient :fromPos pos :colorStops "pad
+	jumpTo :center
+	circle :radius
+
+	setTurtleState :oldState
+end
+
+to createLinearGradientFrom :gradientInfo :scale
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "points [first :gradientInfo item 2 :gradientInfo]
+	localmake "stopsInfo last :gradientInfo
+	localmake "stops createPList
+
+	repeat count :points [
+		localmake "pointInfo item repcount :points
+		jumpRight :scale * first :pointInfo
+		jumpForward :scale * item 2 :pointInfo
+		setItem repcount "points pos
+		jumpTo :oldPos
+	]
+	repeat count :stopsInfo [
+		localmake "stopInfo item repcount :stopsInfo
+		setProperty "stops first :stopInfo last :stopInfo
+	]
+
+	localmake "result createLinearGradient first :points item 2 :points :stops "pad	
+	setTurtleState :oldState
+	output :result
+end
+
+to drawHorse :height
+	localmake "oldState turtleState
+	localmake "tailStartX -0.18
+	localmake "earTopX 0.407
+	localmake "linearGradientShapes [
+		; tail
+		[
+			[
+				[0 0] [0 0.6]
+				[
+					[0 "black]
+					[0.5 "#444]
+					[1 "black]
+				]
+			]
+			[:tailStartX 0
+				[[-25 0] [50 0.19] [31 0.2] [0.05] [-10 0.5] [-40 0.225] [-100 0.165]
+				[170 0] [90 0.18] [35 0.2] [10 0.3] [30 0.35] [-20 0.4] [-55 0.12]]
+			]
+		]
+		[
+			[
+				[0 0] [0.2 0.9]
+				[
+					[0 :lightWarmColor]
+					[0.65 "white]
+					[0.7 "white]
+					[0.75 "#fdd]
+					[0.85 "#222]
+				]
+			]
+			[0.29 0.01
+				[[80 0] [-40 0.07] [-30 0.1] [-15 0.2] [-5 2]
+				[-16 0.55] 
+				[35 0.2] [0.12] [-12 0.47] [-27 0.15]
+				[-124 0] [55 0.065] [-35 0.03] [0.02] [-35 0.05]
+				[40 0.015] [50 0.025] [103 0.03] [0.11] [90 0.07]
+				[67 0.2] [0.65] [64 0.1]
+				]
+			]
+		]
+		; ear and neck
+		[
+			[
+				[0 0] [0 1]
+				[
+					[0.5 "red]
+					;[0.5 "white]
+					[0.6 :lightWarmColor]
+					[0.7 "#888]
+					[0.9 "#444]
+				]
+			]
+			[:earTopX 1
+				[[167 0] [-26 0.1] [43 0.01] [25 0.1] [-160 0] [85 0.062]
+				[50 0.15] [10 0.4] [0.12] [-60 0.2] [-90 0] [0.3] [-70 0] [0.25]
+				[-50 0.25]]
+			]
+		]
+	]
+	setFillColor "white
+	drawArcLineShape [:earTopX 1 
+		[[150 0] [0.03] [-81 0] [110 0.18] [0.1] [-71 0] [0.12] [-27 0.21] [-5 0.8]
+		[40 0.26] [135 0] [0.64] [78 0] [40 0.2] [4 1] [-5 0.8] [-25 0.35]
+		[-115 0] [0.17] [60 0] [93 0.035] [0.13] [24 0.08] [-80.5 0] [25 0.1]]
+	] :height
+	setFillColor "black
+	drawArcLineShapes [
+		; part of the tail
+		[:tailStartX 0
+		[[5 0.3] [50 0.15] [20 0.3] [-50 0.21] [-40 0.31] [-80 0.2] [-160 0] [140 0.2]
+		[-60 0.265]]
+		]
+		; rear leg
+		[-0.22 0
+			[[60 0.04] [-40 0.03] [-10 0.1] [-10 1] [-43 0.03] [7 1.5] [80 0.2] [40 0.07]
+			[28 0.2] [60 0.12] [40 0.2] [-60 0.13] [43 0.04] [0.2] [30 0.12] [0.045]]
+		]
+	] :height
+	setFillColor "white
+	drawArcLineShape [-0.17 0.12
+		[[24 0.1] [30 0.2] [0.1] [-70 0.25] [180 0] [90 0.3]]
+	] :height
+
+	repeat count :linearGradientShapes [
+		localmake "info item repcount :linearGradientShapes
+		setFillGradient createLinearGradientFrom first :info :height
+		drawArcLineShape last :info :height
+	]
+	setTurtleState :oldState
+end
+
+; Inspired by image at:
+; https://ca.pinterest.com/pin/680254718743479305
+to horseGradients :height
+	localmake "oldState turtleState
+	localmake "oldPos pos
+	localmake "ellipseHeight :height * 0.01
+	localmake "colorStops createPList2 [
+		[0 :darkWarmColor] [1 :lightWarmColor]
+	]
+	setPenSize 0
+	jumpLeft :height / 2
+	localmake "fromPos pos
+	jumpRight :height
+	setFillGradient createLinearGradient :fromPos pos :colorStops "pad
+	jumpTo :oldPos
+	jumpForward :ellipseHeight / 2
+	ellipse :height / 2 :ellipseHeight / 2
+	jumpForward :ellipseHeight / 2
+	drawDisc :height - :ellipseHeight
+
+	jumpTo :oldPos
+	drawHorse :height * 0.654
+	setTurtleState :oldState
+end
+
+setScreenColor "black
+horseGradients 100
+make "height 132.5
+jumpBackward :height * 0.136
+imageAlpha :height :height 'local://image.png' 0.5

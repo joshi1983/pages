@@ -22,6 +22,13 @@ export function testAddScopesForPropertyLists(logger) {
 			'singleValue': new Map([[0, "red"], [1, "blue"]])},
 		{'code': 'make "x createPList2 []\nsetProperty "x 0 "red\nprint :x\nsetProperty "x 0.5 "brown'},
 		{'code': 'make "x createPList2 []\nsetProperty2 :x 0 "red\nprint :x\nsetProperty2 :x 0.5 "brown'},
+		{'code': `to animation.setup
+	localmake "x createPList
+	setProperty2 :x "duration 10
+	output :x
+end`
+			'singleValue': new Map([['duration', 10]])
+		},
 	];
 	cases.forEach(function(caseInfo, index) {
 		const cachedParseTree = getCachedParseTreeFromCode(caseInfo.code, logger);
