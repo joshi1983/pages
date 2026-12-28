@@ -115,10 +115,12 @@ export class VariableAssignmentScope {
 			this.constainsInRange(location, this.assignToken, this.toToken, procedure)) {
 				if (isMakeCall(this.assignToken)) {
 					const rightChild = this.assignToken.children[1];
-					const from = getSortedFirstDescendentTokenOf(rightChild);
-					const to = getSortedLastDescendentTokenOf(rightChild);
-					if (this.constainsInRange(location, from, to, procedure))
-						return false;
+					if (rightChild !== undefined) {
+						const from = getSortedFirstDescendentTokenOf(rightChild, true);
+						const to = getSortedLastDescendentTokenOf(rightChild, true);
+						if (this.constainsInRange(location, from, to, procedure))
+							return false;
+					}
 				}
 				return true;
 			}

@@ -1,9 +1,15 @@
 import { Command } from '../../../Command.js';
 import { CommandCalls } from '../../CommandCalls.js';
 import { DataTypes } from '../../../data-types/DataTypes.js';
-import { getProcedureFromAnyTokenInProcedure } from '../getProcedureFromAnyTokenInProcedure.js';
+import { getDescendentsOfType } from
+'../../../generic-parsing-utilities/getDescendentsOfType.js';
+import { getProcedureFromAnyTokenInProcedure } from
+'../getProcedureFromAnyTokenInProcedure.js';
 import { getSortedTokenIndex } from '../../cached-parse-tree/getSortedTokenIndex.js';
 import { getSortedTokens } from '../../cached-parse-tree/getSortedTokens.js';
+import { ParseTreeTokenType } from
+'../../../ParseTreeTokenType.js';
+import { SetUtils } from '../../../../SetUtils.js';
 import { VariableAssignmentScope } from '../VariableAssignmentScope.js';
 await DataTypes.asyncInit();
 const plistTypes = new DataTypes('plist');
@@ -38,6 +44,45 @@ function isSetPropertyCallInRange(fromToken, toToken, plistVariableName, cachedP
 	return false;
 }
 
+function isMutationOfInterest(variableName) {
+	return function(call) {
+		const info = Command.getCommandInfo(call.val);
+		const firstChild = call.children[0];
+		if (info === undefined) {
+			if (getDescendentsOfType(call, ParseTreeTokenType.VARIABLE_READ).
+				some(t => t.val.toLowerCase() === variableName))
+				return true;
+		}
+		else if ((info.val === 'make' || info.val === 'localmake') &&
+		firstChild !== undefined && firstChild.isStringLiteral() &&
+		firstChild.val.toLowerCase() === variableName)
+			return true;
+		else if ((info.primaryName === 'setProperty' || info.primaryName === 'setProperty2') &&
+		firstChild.val.toLowerCase() === variableName) {
+			return true;
+		}
+		return false;
+	};
+}
+
+function shouldRemoveSingleValue(variableName, token) {
+	return getDescendentsOfType(token, ParseTreeTokenType.PARAMETERIZED_GROUP).
+		some(isMutationOfInterest(variableName));
+}
+
+function mightBeVariableReferenceForSetProperty(token) {
+	const parent = token.parentNode;
+	const parentInfo = Command.getCommandInfo(parent.val);
+	if (parentInfo.primaryName === 'setProperty' &&
+	token.isStringLiteral())
+		return true;
+	if (parentInfo.primaryName === 'setProperty2' &&
+	token.type === ParseTreeTokenType.VARIABLE_READ)
+		return true;
+
+	return false;
+}
+
 export function addScopesForPropertyLists(result, cachedParseTree, tokenValueMap) {
 	const createPListCalls = cachedParseTree.getCommandCallsByNames(['createPList', 'createPList2']).
 		filter(tok => tok.parentNode !== null &&
@@ -69,9 +114,13 @@ export function addScopesForPropertyLists(result, cachedParseTree, tokenValueMap
 			}
 			let giveUp = false;
 			for (; CommandCalls.tokenMatchesPrimaryName(n, 'setProperty') ||
-			CommandCalls.tokenMatchesPrimaryName(n, 'setProperty2'); n = n.nextSibling) {
-				if (n.children.length !== 3 || !n.children[0].isStringLiteral() ||
-				n.children[0].val.toLowerCase() !== variableName) {
+			CommandCalls.tokenMatchesPrimaryName(n, 'setProperty2');
+			n = n.nextSibling) {
+				const firstChild = n.children[0];
+				if (n.children.length !== 3 ||
+				typeof firstChild.val !== 'string' ||
+				firstChild.val.toLowerCase() !== variableName ||
+				!mightBeVariableReferenceForSetProperty(firstChild)) {
 					giveUp = true;
 					break;
 				}
@@ -82,6 +131,10 @@ export function addScopesForPropertyLists(result, cachedParseTree, tokenValueMap
 					break;
 				}
 				singleValue.set(propKey, propVal);
+			}
+			if (n !== null && giveUp === false) {
+				if (shouldRemoveSingleValue(variableName, n))
+					giveUp = true;
 			}
 			if (n !== null && giveUp === false) {
 				scopes = variable.getScopesAt(n, procedure);
