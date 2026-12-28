@@ -66,6 +66,18 @@ export function testValidateGradientColorStops(logger) {
 	localmake "result createLinearGradient :fromPos pos :colorStops "pad
 	jumpTo :fromPos
 	output :result
+end`, 'error': false},
+		{'code': `to createLinearGradientFrom :gradientInfo :scale
+	localmake "points [first :gradientInfo item 2 :gradientInfo]
+	localmake "stopsInfo last :gradientInfo
+	localmake "stops createPList
+
+	repeat count :stopsInfo [
+		localmake "stopInfo item repcount :stopsInfo
+		setProperty2 :stops first :stopInfo last :stopInfo
+	]
+
+	localmake "result createLinearGradient first :points item 2 :points :stops "pad	
 end`, 'error': false}
 	];
 	processValidationTestCases(cases, logger, validateGradientColorStops);
