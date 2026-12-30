@@ -116,7 +116,13 @@ print :x
 	if not empty? :circles [
 		print 1
 	]
-end`, 'warn': false}
+end`, 'warn': false},
+		{'code': ` to animation.setup
+	localmake "result createPList
+	setProperty2 :result "duration 10
+	output :result
+end`, 'warn': false
+		}
 	];
 	cases.forEach(caseInfo => caseInfo.error = false);
 	// the validator should never add an error message.  Only warnings.

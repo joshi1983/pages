@@ -101,7 +101,15 @@ function isScopeEndedBySwapThatUsesIt(scope) {
 	return toToken.children.some(c => c.isStringLiteral() && c.val.toLowerCase() === variableName);
 }
 
-function isScopeOfInterest(varReadTokens, lastToken, proceduresStrictlyFromTree) {
+function isSwapParameter(token) {
+	if (!token.isStringLiteral())
+		return false;
+
+	const parent = token.parentNode;
+	return CommandCalls.tokenMatchesPrimaryName(parent, 'swap');
+}
+
+function isScopeOfInterest(cachedParseTree, varReadTokens, lastToken, proceduresStrictlyFromTree) {
 	return function(scope) {
 		// If the identifier is invalid, other validators will point that out and they'll be more important.
 		if (validateIdentifier(scope.variable.name) !== undefined)
@@ -123,6 +131,12 @@ function isScopeOfInterest(varReadTokens, lastToken, proceduresStrictlyFromTree)
 			return false;
 		if (varReadTokens.length === 0)
 			return true;
+		if (varReadTokens.some(function(vr) {
+			return (vr.token.type === ParseTreeTokenType.VARIABLE_READ ||
+			isSwapParameter(vr.token)) &&
+			scope.containsExtended(vr.token, vr.procedure);
+		}))
+			return false;
 		const fromOtherVariable = mightAffectOtherVariable(scope.assignToken);
 		let fromIndex = binarySearch(varReadTokens, compareParseTokens, scope.fromToken, true);
 		let toToken = getLastPossibleToToken(scope);
@@ -163,7 +177,7 @@ export function validateUnusedVariables(cachedParseTree, parseLogger) {
 	varReadTokens = varReadTokens.map(function(token) {
 		return new VariableReadTokenProcedurePair(token, cachedParseTree.getProcedureAtToken(token));
 	});
-	const scopes = variables.getAllScopesAsArray().filter(isScopeOfInterest(varReadTokens, lastToken, proceduresStrictlyFromTree));
+	const scopes = variables.getAllScopesAsArray().filter(isScopeOfInterest(cachedParseTree, varReadTokens, lastToken, proceduresStrictlyFromTree));
 	scopes.forEach(function(scope) {
 		let msg;
 		if (scope.isParameter)
