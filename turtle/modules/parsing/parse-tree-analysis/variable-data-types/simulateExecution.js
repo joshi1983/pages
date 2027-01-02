@@ -6,6 +6,8 @@ import { evaluateTokensBasic } from
 './evaluateTokensBasic.js';
 import { flatten } from
 '../../generic-parsing-utilities/flatten.js';
+import { getTokenTypesAdvanced2 } from
+'./getTokenTypesAdvanced2.js';
 import { getTokenValueAdvanced } from
 './getTokenValueAdvanced.js';
 import { ParseTreeTokenType } from
@@ -27,7 +29,7 @@ function analyseTokens(tokens, tokenValues, tokenDataTypes) {
 		if (value === undefined) {
 			value = getTokenValueAdvanced(token, tokenValues, variables);
 			if (value !== undefined) {
-				const types = DataTypes.getTypesCompatibleWithValue(value);
+				const types = DataTypes.getTypesCompatibleWithValue2(value);
 				tokenValues.set(token, value);
 				tokenDataTypes.set(token, types);
 				count++;
@@ -63,7 +65,7 @@ variableValues, variableTypes) {
 						let types = tokenDataTypes.get(rightChild);
 						if (value !== undefined || types !== undefined) {
 							if (value !== undefined) {
-								types = DataTypes.getTypesCompatibleWithValue(value);
+								types = DataTypes.getTypesCompatibleWithValue2(value);
 								tokenDataTypes.set(rightChild, types);
 								variableValues.set(variableName, value);
 							}
@@ -106,13 +108,17 @@ function propogateTokenEqualities(tokenEqualitiesMap, tokenValues, tokenDataType
 				tokenValues.set(toToken, value);
 			}
 			if (fromDataTypes === undefined)
-				fromDataTypes = DataTypes.getTypesCompatibleWithValue(value);
+				fromDataTypes = DataTypes.getTypesCompatibleWithValue2(value);
 		}
 		if (fromDataTypes !== undefined)
 			for (const toToken of toTokens) {
 				tokenDataTypes.set(toToken, fromDataTypes);
 			}
 	}
+}
+
+function removeTokensIn(a, set) {
+	return a.filter(t => !set.has(t));
 }
 
 /*
@@ -128,13 +134,19 @@ export function simulateExecution(root, tokenEqualitiesMap) {
 	const tokenDataTypes = new Map();
 	for (const token of tokenValues.keys()) {
 		const value = tokenValues.get(token);
-		const types = DataTypes.getTypesCompatibleWithValue(value);
+		const types = DataTypes.getTypesCompatibleWithValue2(value);
 		tokenDataTypes.set(token, types);
 	}
 	do {
 		propogateTokenEqualities(tokenEqualitiesMap, tokenValues, tokenDataTypes);
 	}
 	while (analyseTokens(tokens, tokenValues, tokenDataTypes) !== 0);
+	tokens = removeTokensIn(tokens, tokenValues);
+	for (const token of tokens) {
+		const types = getTokenTypesAdvanced2(token, tokenValues, tokenDataTypes);
+		if (types !== undefined)
+			tokenDataTypes.set(token, types);
+	}
 
 	const procedureReturnTypes = new Map();
 	for (const procedureToken of

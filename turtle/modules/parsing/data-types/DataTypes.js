@@ -193,6 +193,13 @@ export class DataTypes {
 		return new DataTypes(resultTypes);
 	}
 
+	static getTypesCompatibleWithValue2(val, extraInfo) {
+		if (Number.isInteger(val))
+			return new DataTypes(new Set([IntegerType.tightenForValue(val)]));
+
+		return DataTypes.getTypesCompatibleWithValue(val, extraInfo);
+	}
+
 	getTypesContaining(types) {
 		if (types instanceof DataTypes)
 			types = types.types;

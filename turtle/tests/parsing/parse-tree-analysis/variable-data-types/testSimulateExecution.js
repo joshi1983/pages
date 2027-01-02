@@ -144,6 +144,24 @@ end`, 'tokenChecks': [
 				'token': {'val': '+'},
 				'value': 13, 'types': 'int(max=13,min=13)'
 			}
+		]},
+		{'code': `for ["x 0 4] [ print :x]`, 'tokenChecks': [
+			{
+				'token': {'val': 'x', 'type': ParseTreeTokenType.VARIABLE_READ},
+				'value': undefined, 'types': 'int(max=4,min=0)'
+			}
+		]},
+		{'code': `print ifelse randomRatio < 0.5 1 2`, 'tokenChecks': [
+			{
+				'token': {'val': 'ifelse'},
+				'value': undefined, 'types': 'int(max=2,min=1)'
+			}
+		]},
+		{'code': `repeat 3 [ print repcount ]`, 'tokenChecks': [
+			{
+				'token': {'val': 'repcount'},
+				'value': undefined, 'types': 'int(max=3,min=1)'
+			}
 		]}
 	];
 	cases.forEach(function(caseInfo, index) {
@@ -199,7 +217,7 @@ end`, 'tokenChecks': [
 				assertEquals(tokenCheckInfo.value, value, clogger);
 				if (types instanceof DataTypes)
 					types = DataTypes.stringify(types);
-				assertEquals(tokenCheckInfo.value, value, clogger);
+				assertEquals(tokenCheckInfo.types, types, clogger);
 			}
 		});
 	});
